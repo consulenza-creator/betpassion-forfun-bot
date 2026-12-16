@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Betpassion For Fun</title>
+<title>BetpassionFun</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,6 +74,10 @@ body.theme-giorno .topbar { background: linear-gradient(180deg, rgba(255,255,255
 .logo .lg-passion { color: var(--bp-green-light); }
 body.theme-stadio .logo .lg-passion { color: var(--bp-white); }
 .logo svg { width: 18px; height: 18px; }
+.logo-img { height: 28px; width: auto; display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
+.logo-img.light-bg { display: none; }
+body.theme-giorno .logo-img.dark-bg { display: none; }
+body.theme-giorno .logo-img.light-bg { display: block; filter: none; }
 .back { font-family: var(--f-display); font-weight: 800; font-size: 22px; display: flex; align-items: center; gap: 4px; padding: 6px 0; }
 .back svg { width: 22px; height: 22px; }
 .wallet {
@@ -104,6 +108,20 @@ body.theme-stadio .logo .lg-passion { color: var(--bp-white); }
 .hero .big { position: relative; display: block; font-size: 58px; font-weight: 900; font-style: italic; line-height: .95; letter-spacing: -.5px;
   background: linear-gradient(180deg, #FFFFFF 30%, #989898 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero .unit { font-family: var(--f-display); font-weight: 700; font-size: 18px; color: var(--bp-green-light); position: relative; }
+.hero { min-height: 150px; overflow: visible; margin-top: 30px; }
+.hero > .clip { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; pointer-events: none; }
+.hero > .clip::before { content: ""; position: absolute; right: -60px; top: -60px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(80,174,58,.6), transparent 65%); }
+.hero::before { display: none; }
+.hero .ippo { position: absolute; right: 4px; bottom: 0; height: 188px; width: auto; filter: drop-shadow(0 8px 10px rgba(0,0,0,.55)); transform-origin: bottom center; animation: ippoIdle 3.5s ease-in-out infinite; }
+@keyframes ippoIdle { 50% { transform: rotate(-2deg) translateY(-2px); } }
+.hero .bubble { position: absolute; right: 128px; top: -22px; background: #FFFFFF; color: #1A1A1A; font-family: var(--f-display); font-weight: 800; font-size: 15px;
+  padding: 6px 10px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,.35); white-space: nowrap; }
+.hero .bubble::after { content: ""; position: absolute; right: -6px; top: 50%; border: 6px solid transparent; border-left-color: #FFFFFF; transform: translateY(-50%); }
+.ippo-react { position: fixed; z-index: 55; right: 8px; bottom: 44px; height: 150px; width: auto; pointer-events: none;
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,.6)); transform: translateY(200px); transition: transform .35s cubic-bezier(.2,1.4,.4,1); }
+.ippo-react.show { transform: translateY(0); }
+.bigwin .ippo { position: relative; height: 210px; width: auto; margin-bottom: -6px; filter: drop-shadow(0 10px 18px rgba(0,0,0,.6)); animation: zoom .5s cubic-bezier(.2,1.6,.4,1), jump .8s .5s ease-in-out infinite; }
+@keyframes jump { 50% { transform: translateY(-12px); } }
 .hero .coins-art { position: absolute; right: 10px; top: 8px; width: 120px; height: 100px; }
 .hero .coins-art svg { position: absolute; filter: drop-shadow(0 6px 6px rgba(0,0,0,.6)); }
 .hero .coins-art svg:nth-child(1) { width: 70px; height: 70px; right: 10px; top: 6px; transform: rotate(-14deg); }
@@ -422,10 +440,12 @@ footer b { color: #50AE3A; }
   <!-- ===== LOBBY ===== -->
   <section class="screen active" id="lobby">
     <div class="hero">
-      <div class="label">Il tuo saldo</div>
+      <div class="label" style="position:relative">Il tuo saldo</div>
       <span class="big num" id="bigBalance">0</span>
       <span class="unit">monete for fun</span>
-      <div class="coins-art"><svg><use href="#i-coin"/></svg><svg><use href="#i-coin"/></svg><svg><use href="#i-coin"/></svg></div>
+      <div class="clip"></div>
+      <img class="ippo" src="assets/ippo-p1.webp" alt="Ippo, la mascotte di BetpassionFun">
+      <div class="bubble" id="ippoSays">Ciao! Si gioca?</div>
     </div>
     <div id="bonusBox"></div>
     <h2 class="section-title">Giochi</h2>
@@ -501,7 +521,8 @@ footer b { color: #50AE3A; }
   </section>
 </div>
 
-<div class="bigwin" id="bigwin"><div class="burst"></div><div class="t1">GRANDE VINCITA!</div><div class="t2"><svg><use href="#i-coin"/></svg><span id="bigwinAmt">0</span></div><small>Tocca per continuare</small></div>
+<div class="bigwin" id="bigwin"><div class="burst"></div><img class="ippo" src="assets/ippo-p7.webp" alt=""><div class="t1">GRANDE VINCITA!</div><div class="t2"><svg><use href="#i-coin"/></svg><span id="bigwinAmt">0</span></div><small>Tocca per continuare</small></div>
+<img class="ippo-react" id="ippoReact" src="assets/ippo-p4.webp" alt="">
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <footer><b>18+</b> Monete virtuali senza valore: non si comprano, non si convertono e non danno premi. Il gioco può causare dipendenza patologica.</footer>
 
@@ -591,6 +612,13 @@ function addCoins(n, bump = true) { S.coins = Math.max(0, S.coins + n); save(); 
 function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2200); }
 function recordWin(win) { S.played++; if (win > S.best) S.best = win; save(); }
 function setResult(id, text, win) { const el = $(id); el.textContent = text; el.className = "result" + (win ? " win" : ""); }
+/* Ippo reagisce: pollice in su quando vinci, pensieroso quando perdi */
+function ippoReact(win) {
+  if ($("bigwin").classList.contains("show")) return;
+  const el = $("ippoReact"); el.src = win ? "assets/ippo-p4.webp" : "assets/ippo-p8.webp";
+  el.classList.add("show"); clearTimeout(ippoReact._t); ippoReact._t = setTimeout(() => el.classList.remove("show"), 1700);
+}
+["p1", "p4", "p7", "p8"].forEach(k => { const i = new Image(); i.src = `assets/ippo-${k}.webp`; });
 
 /* monete che volano verso il portafoglio */
 function coinBurst(fromEl, count = 12) {
@@ -639,9 +667,10 @@ function canBet(amount) {
    ========================================================= */
 function go(id) {
   if (busy) return;
+  $("ippoReact").classList.remove("show");
   document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
   $("titleArea").innerHTML = id === "lobby"
-    ? `<div class="logo"><span class="lg-bet">BET</span><span class="lg-passion">PASSION</span>${use("i-heart", 'fill="#50AE3A"')}</div>`
+    ? `<img class="logo-img dark-bg" src="assets/logo-betpassionfun.png" alt="BetpassionFun"><img class="logo-img light-bg" src="assets/logo-betpassionfun-light.png" alt="BetpassionFun">`
     : `<button class="back" id="backBtn">${use("i-back")}${GAMES[id].name}</button>`;
   if (id !== "lobby") $("backBtn").onclick = () => go("lobby");
   if (tg && tg.BackButton) { try { id === "lobby" ? tg.BackButton.hide() : tg.BackButton.show(); } catch (e) {} }
@@ -695,6 +724,8 @@ function renderLobby() {
     tap(); go(id);
   });
   drawMiniWheel();
+  const lines = S.lastDaily !== today() ? ["Ritira il regalo!", "C'è un bonus per te!"] : ["Ciao! Si gioca?", "Che gioco scegli?", "Oggi mi sento fortunato!"];
+  $("ippoSays").textContent = lines[rnd(lines.length)];
   $("statPlayed").textContent = fmt(S.played);
   $("statBest").textContent = fmt(S.best);
 }
@@ -758,8 +789,8 @@ $("slotBtn").onclick = () => {
     if (win > 0) {
       addCoins(win); haptic("success"); $("cabinet").classList.add("win");
       [0, 1, 2].forEach(i => { if (mult >= 4 || result.filter(x => x === result[i]).length >= 2) $("strip" + i).children[$("strip" + i).children.length - 2].classList.add("hit"); });
-      setResult("slotMsg", `Hai vinto ${fmt(win)} monete!`, true); celebrate($("slotMsg"), win, stake);
-    } else setResult("slotMsg", "Niente questa volta, ritenta", false);
+      setResult("slotMsg", `Hai vinto ${fmt(win)} monete!`, true); celebrate($("slotMsg"), win, stake); ippoReact(true);
+    } else { setResult("slotMsg", "Niente questa volta, ritenta", false); ippoReact(false); }
     recordWin(win); busy = false; $("slotBtn").disabled = false;
   }, 1400 + 2 * 450 + 100);
 };
@@ -992,8 +1023,8 @@ $("rouBtn").onclick = () => {
     rBets = {}; rStack = [];
     $("rtable").querySelectorAll(".rc").forEach(el => { if (betWins(el.dataset.k, n)) el.classList.add("win"); });
     const label = `${n} ${n === 0 ? "verde" : REDS.has(n) ? "rosso" : "nero"}`;
-    if (win) { addCoins(win); haptic("success"); setResult("rouMsg", `${label}: vinci ${fmt(win)} monete!`, true); celebrate($("rouMsg"), win, total); }
-    else { save(); renderCoins(); setResult("rouMsg", `${label}. Ritenta!`, false); }
+    if (win) { addCoins(win); haptic("success"); setResult("rouMsg", `${label}: vinci ${fmt(win)} monete!`, true); celebrate($("rouMsg"), win, total); ippoReact(true); }
+    else { save(); renderCoins(); setResult("rouMsg", `${label}. Ritenta!`, false); ippoReact(false); }
     recordWin(win); renderHistory(); renderBets();
     busy = false; $("rouBtn").disabled = false;
   });
@@ -1047,6 +1078,7 @@ function bjEnd(result) {
   const good = result === "bj" || result === "win";
   if (good) { haptic("success"); celebrate($("bjMsg"), win, bj.stake); }
   setResult("bjMsg", txt, good);
+  if (result !== "push") ippoReact(good);
   recordWin(result === "push" ? 0 : win);
   bjMode(false); renderBetSpot();
 }
