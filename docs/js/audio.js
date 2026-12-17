@@ -108,7 +108,7 @@
       } },
   };
   const SCREEN_TRACK = { lobby: "lobby", hall: "arcade", slot: "arcade", roulette: "lounge", blackjack: "lounge", shop: "lobby",
-    rigori: "stadium", hilo: "lounge", gratta: "arcade", plinko: "arcade", missioni: "lobby", ruota: "arcade", viaggio: "lobby", armadio: "lobby" };
+    rigori: "stadium", hilo: "lounge", gratta: "arcade", plinko: "arcade", missioni: "lobby", ruota: "arcade", viaggio: "lobby", armadio: "lobby", slotx: "arcade" };
 
   function schedule() {
     const tr = T[A.track]; if (!tr) return;
