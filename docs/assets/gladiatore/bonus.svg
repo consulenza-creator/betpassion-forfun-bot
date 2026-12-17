@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><ellipse cx="32" cy="59" rx="18" ry="3.5" fill="#000" opacity=".28"/><path d="M6 52V26C6 16 18 10 32 10s26 6 26 16v26z" fill="#d9b48a" stroke="#9c7650" stroke-width="2"/><path d="M6 30h52M6 41h52" stroke="#9c7650" stroke-width="1.5"/><path d="M10 28v-5a3 3 0 016 0v5z" fill="#7a5a3a"/>
+<path d="M20 28v-5a3 3 0 016 0v5z" fill="#7a5a3a"/>
+<path d="M30 28v-5a3 3 0 016 0v5z" fill="#7a5a3a"/>
+<path d="M40 28v-5a3 3 0 016 0v5z" fill="#7a5a3a"/>
+<path d="M50 28v-5a3 3 0 016 0v5z" fill="#7a5a3a"/>
+<path d="M10 39v-5a3 3 0 016 0v5z" fill="#7a5a3a"/>
+<path d="M20 39v-5a3 3 0 016 0v5z" fill="#7a5a3a"/>
+<path d="M30 39v-5a3 3 0 016 0v5z" fill="#7a5a3a"/>
+<path d="M40 39v-5a3 3 0 016 0v5z" fill="#7a5a3a"/>
+<path d="M50 39v-5a3 3 0 016 0v5z" fill="#7a5a3a"/>
+<path d="M10 50v-5a3 3 0 016 0v5z" fill="#7a5a3a"/>
+<path d="M20 50v-5a3 3 0 016 0v5z" fill="#7a5a3a"/>
+<path d="M30 50v-5a3 3 0 016 0v5z" fill="#7a5a3a"/>
+<path d="M40 50v-5a3 3 0 016 0v5z" fill="#7a5a3a"/>
+<path d="M50 50v-5a3 3 0 016 0v5z" fill="#7a5a3a"/><path d="M40 10c6 1 12 4 16 9v33h-8V22c0-6-4-10-8-12z" fill="#c9a079" opacity=".7"/></svg>
