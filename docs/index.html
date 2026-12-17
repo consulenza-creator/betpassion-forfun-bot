@@ -314,11 +314,11 @@ body.theme-stadio .paytable .num { color: var(--bp-white); }
 .reels5 { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 5px; border-radius: 12px; background: #000; box-shadow: inset 0 0 0 2px #3A903D; z-index: 1; }
 .reel5 { height: 216px; border-radius: 7px; overflow: hidden; position: relative; background: linear-gradient(180deg, #989898 0%, #FFFFFF 18%, #FFFFFF 82%, #989898 100%); }
 .reel5::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 10px 12px -6px rgba(0,0,0,.5), inset 0 -10px 12px -6px rgba(0,0,0,.5); }
-.cell5 { height: 72px; display: flex; align-items: center; justify-content: center; position: relative; }
+.cell5 { height: 72px; flex: none; margin: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; position: relative; }
 .cell5 img { width: 54px; height: 54px; object-fit: contain; }
-.cell5.wild img { width: 64px; height: 64px; }
-.cell5.wild::after { content: "JOLLY"; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); font-family: var(--f-display); font-weight: 900; font-size: 10px; color: #FFF; background: #50AE3A; padding: 0 5px; border-radius: 4px; }
-.cell5.bonus::after { content: "BONUS"; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); font-family: var(--f-display); font-weight: 900; font-size: 10px; color: #FFF; background: #C8102E; padding: 0 5px; border-radius: 4px; }
+.cell5.s5-wild img { width: 64px; height: 64px; }
+.cell5.s5-wild::after { content: "JOLLY"; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); font-family: var(--f-display); font-weight: 900; font-size: 10px; color: #FFF; background: #50AE3A; padding: 0 5px; border-radius: 4px; }
+.cell5.s5-bonus::after { content: "BONUS"; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); font-family: var(--f-display); font-weight: 900; font-size: 10px; color: #FFF; background: #C8102E; padding: 0 5px; border-radius: 4px; }
 .cell5.hit { animation: cellhit .6s ease-in-out 3; }
 @keyframes cellhit { 50% { background: rgba(80,174,58,.35); transform: scale(1.06); } }
 .lines5 { position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); pointer-events: none; z-index: 4; }
@@ -1229,7 +1229,7 @@ const S5_THEME = { s_stadium: "stadium", s_natale: "natale" };
 const natalOpen = () => { const d = new Date(), m = d.getMonth(), g = d.getDate(); return m === 11 || (m === 0 && g <= 6); };
 let s5 = { id: null, grid: null, fsLeft: 0, fsDone: 0, fsWin: 0, fsBet: 0 };
 const s5Src = (id, sym) => sym === "wild" ? (id === "s_natale" ? "assets/natale/wild.webp" : "assets/ippo-head.webp") : `assets/${S5_THEME[id]}/${sym}.svg`;
-const cell5 = (id, sym) => `<div class="cell5 ${sym === "wild" || sym === "bonus" ? sym : ""}"><img src="${s5Src(id, sym)}" alt=""></div>`;
+const cell5 = (id, sym) => `<div class="cell5 ${sym === "wild" || sym === "bonus" ? "s5-" + sym : ""}"><img src="${s5Src(id, sym)}" alt=""></div>`;
 
 function renderHall() {
   const natale = natalOpen();
