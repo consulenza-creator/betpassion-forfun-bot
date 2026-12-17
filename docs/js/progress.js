@@ -190,7 +190,10 @@
       x.strokeStyle = "#FFFFFF"; x.lineWidth = R * .012; x.stroke();
       x.save(); x.rotate(k * st); x.fillStyle = "#FFFFFF"; x.textAlign = "center"; x.textBaseline = "middle";
       x.font = `900 italic ${R * (w.label.length > 3 ? .12 : .15)}px "Barlow Condensed", sans-serif`;
-      x.fillText(w.label, 0, -R * .62); x.restore();
+      const tot = ((ctxAngle + k * st) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      if (tot > Math.PI / 2 && tot < Math.PI * 1.5) { x.translate(0, -R * .62); x.rotate(Math.PI); x.fillText(w.label, 0, 0); }
+      else x.fillText(w.label, 0, -R * .62);
+      x.restore();
     });
     for (let k = 0; k < n; k++) { const a = k * st - Math.PI / 2 - st / 2; x.beginPath(); x.arc(Math.cos(a) * R * .94, Math.sin(a) * R * .94, R * .025, 0, Math.PI * 2); x.fillStyle = "#FFFFFF"; x.fill(); }
     x.restore();
@@ -237,8 +240,9 @@
 
   /* ---------------- viaggio di Ippo ---------------- */
   function renderViaggio() {
-    const H = 120, W = 360, n = TAPPE.length, last = Math.max(...S.map);
-    const pos = i => ({ x: W / 2 + Math.sin(i * 1.15) * 110, y: (n - 1 - i) * H + 70 });
+    const H = 120, W = Math.min(360, ($("mapBox").clientWidth || 360)), n = TAPPE.length, last = Math.max(...S.map);
+    const amp = Math.min(110, W / 2 - 60);
+    const pos = i => ({ x: W / 2 + Math.sin(i * 1.15) * amp, y: (n - 1 - i) * H + 70 });
     let path = ""; TAPPE.forEach((t, i) => { const p = pos(i); path += (i ? " L" : "M") + p.x + " " + p.y; });
     let nodes = "";
     TAPPE.forEach((t, i) => {
