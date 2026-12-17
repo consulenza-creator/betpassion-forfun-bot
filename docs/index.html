@@ -270,6 +270,91 @@ body.theme-giorno .paytable .row { background: rgba(26,26,26,.05); }
 body.theme-stadio .paytable .num { color: var(--bp-white); }
 
 /* =========================================================
+   SALA SLOT
+   ========================================================= */
+.hall-intro { font-size: 14px; color: var(--dim); margin: 6px 0 14px; }
+.hall-card { position: relative; display: flex; width: 100%; text-align: left; border-radius: 22px; overflow: hidden; margin-bottom: 14px; color: #FFF;
+  min-height: 150px; box-shadow: 0 10px 24px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.14); }
+.hall-card:active { transform: scale(.985); }
+.hall-card .art { flex: 1.05; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.hall-card .meta { flex: 1; padding: 14px 14px 14px 12px; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.85)); }
+.hall-card .name { font-family: var(--f-display); font-style: italic; font-weight: 900; font-size: 27px; line-height: 1; }
+.hall-card .desc { font-size: 12px; color: #FFFFFF; opacity: .8; margin-top: 4px; line-height: 1.3; }
+.hall-card .tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+.hall-card .tags span { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,.16); }
+.hall-card .tags span.hot { background: #C8102E; }
+.hall-card .play, .hall-card .price { margin-top: 10px; height: 38px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 20px; border-radius: 11px; }
+.hall-card .price { border: 1.5px solid rgba(255,255,255,.5); font-family: var(--f-display); font-weight: 800; }
+.hall-card .price svg { width: 18px; height: 18px; }
+.hall-card.locked .art > * { filter: grayscale(.85) brightness(.7); }
+.hall-card.off { opacity: .55; }
+.art.h-classic { background: radial-gradient(circle at 50% 40%, #50AE3A, #3A903D 55%, #1A1A1A); }
+.art.h-stadium { background: repeating-linear-gradient(90deg, #3A903D 0 22px, #50AE3A 22px 44px); }
+.art.h-stadium::after { content: ""; position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; border: 3px solid rgba(255,255,255,.6); border-radius: 50%; transform: translate(-50%,-50%); }
+.art.h-natale { background: radial-gradient(circle at 50% 30%, #C8102E, #7a0a1c 70%, #1A1A1A); }
+.art.h-natale::before, .c5.t-natale .cab-inner::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(2px 2px at 20% 30%, #FFF 50%, transparent 51%), radial-gradient(2px 2px at 70% 20%, #FFF 50%, transparent 51%),
+    radial-gradient(3px 3px at 40% 70%, #FFF 50%, transparent 51%), radial-gradient(2px 2px at 85% 60%, #FFF 50%, transparent 51%),
+    radial-gradient(3px 3px at 10% 85%, #FFF 50%, transparent 51%), radial-gradient(2px 2px at 55% 45%, #FFF 50%, transparent 51%);
+  background-size: 120px 120px; animation: snow 6s linear infinite; opacity: .85; }
+@keyframes snow { to { background-position: 0 120px, 20px 120px, -10px 120px, 10px 120px, 0 120px, -20px 120px; } }
+.art .big-head { position: relative; width: 104px; height: 104px; z-index: 2; filter: drop-shadow(0 6px 8px rgba(0,0,0,.5)); }
+.art .side-ico { position: absolute; width: 54px; height: 54px; z-index: 1; filter: drop-shadow(0 4px 4px rgba(0,0,0,.4)); }
+
+/* =========================================================
+   SLOT 5 RULLI
+   ========================================================= */
+.c5 .cab-inner { position: relative; overflow: hidden; }
+.c5 .marquee { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.c5 .marquee img { width: 30px; height: 30px; }
+.c5.t-stadium .cab-inner { background: repeating-linear-gradient(90deg, #1A1A1A 0 30px, #000 30px 60px); }
+.c5.t-natale { background: repeating-linear-gradient(135deg, #C8102E 0 14px, #FFFFFF 14px 28px); }
+.c5.t-natale .marquee { background: linear-gradient(180deg, #C8102E, #7a0a1c); }
+.c5.t-natale .cab-inner { background: radial-gradient(circle at 50% 0%, #3A903D, #1A1A1A 70%); }
+.reels5 { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 5px; border-radius: 12px; background: #000; box-shadow: inset 0 0 0 2px #3A903D; z-index: 1; }
+.reel5 { height: 216px; border-radius: 7px; overflow: hidden; position: relative; background: linear-gradient(180deg, #989898 0%, #FFFFFF 18%, #FFFFFF 82%, #989898 100%); }
+.reel5::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 10px 12px -6px rgba(0,0,0,.5), inset 0 -10px 12px -6px rgba(0,0,0,.5); }
+.cell5 { height: 72px; display: flex; align-items: center; justify-content: center; position: relative; }
+.cell5 img { width: 54px; height: 54px; object-fit: contain; }
+.cell5.wild img { width: 64px; height: 64px; }
+.cell5.wild::after { content: "JOLLY"; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); font-family: var(--f-display); font-weight: 900; font-size: 10px; color: #FFF; background: #50AE3A; padding: 0 5px; border-radius: 4px; }
+.cell5.bonus::after { content: "BONUS"; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); font-family: var(--f-display); font-weight: 900; font-size: 10px; color: #FFF; background: #C8102E; padding: 0 5px; border-radius: 4px; }
+.cell5.hit { animation: cellhit .6s ease-in-out 3; }
+@keyframes cellhit { 50% { background: rgba(80,174,58,.35); transform: scale(1.06); } }
+.lines5 { position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); pointer-events: none; z-index: 4; }
+.lines5 polyline { fill: none; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(255,255,255,.8)); }
+.fs-banner { display: none; margin: -4px 0 10px; text-align: center; padding: 6px; border-radius: 10px; background: #C8102E; color: #FFF;
+  font-family: var(--f-display); font-style: italic; font-weight: 900; font-size: 20px; animation: pulse 1s ease-in-out infinite; position: relative; z-index: 1; }
+.fs-banner.on { display: block; }
+@keyframes pulse { 50% { transform: scale(1.03); } }
+.pay5 { margin-top: 8px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+.pay5 .r { display: grid; grid-template-columns: 52px repeat(3, 1fr); align-items: center; padding: 4px 10px; background: rgba(0,0,0,.35); }
+body.theme-giorno .pay5 .r { background: rgba(26,26,26,.05); }
+.pay5 .r:nth-child(even) { background: rgba(0,0,0,.5); }
+body.theme-giorno .pay5 .r:nth-child(even) { background: rgba(26,26,26,.09); }
+.pay5 .r.h { background: #000; color: #FFF; font-size: 11px; font-weight: 700; padding: 6px 10px; }
+.pay5 img { width: 34px; height: 34px; object-fit: contain; }
+.pay5 .num { text-align: center; font-size: 18px; font-weight: 800; }
+.pay5 .h span { text-align: center; }
+.p5note { font-size: 12.5px; color: var(--dim); margin-top: 10px; line-height: 1.45; }
+.p5note b { color: var(--text); }
+
+.pick { position: fixed; inset: 0; z-index: 75; display: none; flex-direction: column; align-items: center; justify-content: center; background: rgba(0,0,0,.82); padding: 20px; }
+.pick.show { display: flex; animation: fadein .2s; }
+.pick h3 { font-family: var(--f-display); font-style: italic; font-weight: 900; font-size: 34px; color: #FFF; text-shadow: 0 3px 0 #C8102E; }
+.pick p { color: #989898; margin: 4px 0 18px; font-size: 14px; text-align: center; }
+.pick .gifts { display: flex; gap: 12px; }
+.pick .gift { width: 100px; height: 120px; border-radius: 16px; background: linear-gradient(180deg, #1A1A1A, #000); border: 2px solid #3A903D; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #FFF; }
+.pick .gift img { width: 76px; height: 76px; animation: wiggle 2s ease-in-out infinite; }
+.pick .gift:nth-child(2) img { animation-delay: .3s; } .pick .gift:nth-child(3) img { animation-delay: .6s; }
+.pick .gift .x { font-family: var(--f-display); font-weight: 900; font-size: 30px; }
+.pick .gift .c { font-size: 12px; color: #989898; }
+.pick .gift.chosen { border-color: #FFF; box-shadow: 0 0 24px #50AE3A; background: var(--green-gloss); }
+.pick .gift.other { opacity: .5; }
+.pick .ok { margin-top: 22px; height: 54px; width: 220px; font-size: 24px; display: none; }
+.pick .ok.on { display: block; }
+
+/* =========================================================
    ROULETTE
    ========================================================= */
 .wheel-box { position: relative; width: 310px; height: 310px; margin: 4px auto 0; }
@@ -476,6 +561,34 @@ footer b { color: #50AE3A; }
     <div class="paytable" id="paytable"></div>
   </section>
 
+  <!-- ===== SALA SLOT ===== -->
+  <section class="screen" id="hall">
+    <p class="hall-intro">Scegli la tua macchina. Le nuove si sbloccano con le monete che vinci.</p>
+    <div id="hallList"></div>
+  </section>
+
+  <!-- ===== SLOT 5 RULLI ===== -->
+  <section class="screen" id="slot5">
+    <div class="cabinet c5" id="cab5">
+      <div class="cab-inner">
+        <div class="marquee"><div class="bulbs top" id="b5t"></div><span id="m5title"></span><div class="bulbs bot" id="b5b"></div></div>
+        <div class="fs-banner" id="fsBanner"></div>
+        <div class="reels5" id="reels5">
+          <div class="reel5"><div class="strip" id="s5r0"></div></div><div class="reel5"><div class="strip" id="s5r1"></div></div>
+          <div class="reel5"><div class="strip" id="s5r2"></div></div><div class="reel5"><div class="strip" id="s5r3"></div></div>
+          <div class="reel5"><div class="strip" id="s5r4"></div></div>
+          <svg class="lines5" id="lines5" viewBox="0 0 500 300" preserveAspectRatio="none"></svg>
+        </div>
+      </div>
+    </div>
+    <div class="result" id="s5Msg">Scegli la puntata e gira</div>
+    <div class="chips-wrap"><div class="lbl">Puntata per giro (10 linee)</div><div class="chips" data-game="slot5"></div></div>
+    <button class="btn3d cta" id="s5Btn">GIRA</button>
+    <div class="paytable-title">Quanto paga, con questa puntata</div>
+    <div class="pay5" id="pay5"></div>
+    <p class="p5note" id="p5note"></p>
+  </section>
+
   <!-- ===== ROULETTE ===== -->
   <section class="screen" id="roulette">
     <div class="wheel-box"><canvas id="wheelCanvas" width="620" height="620"></canvas></div>
@@ -521,6 +634,7 @@ footer b { color: #50AE3A; }
   </section>
 </div>
 
+<div class="pick" id="pick"><h3>Scegli un regalo!</h3><p>Dentro c'è un premio in monete. Ne puoi aprire uno.</p><div class="gifts" id="gifts"></div><button class="btn3d ok" id="pickOk">RITIRA</button></div>
 <div class="bigwin" id="bigwin"><div class="burst"></div><img class="ippo" src="assets/ippo-p7.webp" alt=""><div class="t1">GRANDE VINCITA!</div><div class="t2"><svg><use href="#i-coin"/></svg><span id="bigwinAmt">0</span></div><small>Tocca per continuare</small></div>
 <img class="ippo-react" id="ippoReact" src="assets/ippo-p4.webp" alt="">
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -538,11 +652,15 @@ const BET_STEPS     = [10, 25, 50, 100, 250];
 const BIG_WIN_X     = 10;    // schermata "grande vincita" se vinci almeno 10 volte la puntata
 
 const GAMES = {
-  slot:      { name: "Slot",      desc: "Tre rulli. Tre cuori pagano 100 volte la puntata.", price: 0 },
+  slot:      { name: "Frutta classica", desc: "Tre rulli. Tre cuori pagano 100 volte la puntata.", price: 0 },
   roulette:  { name: "Roulette",  desc: "Tavolo europeo completo.", price: 0 },
   blackjack: { name: "Blackjack", desc: "Arriva a 21 prima del banco.", price: 3000 },
   shop:      { name: "Negozio",   desc: "Temi e giochi da sbloccare.", price: 0 },
+  hall:      { name: "Sala slot", desc: "Classica, Ippo Stadium e Natale con Ippo.", price: 0 },
 };
+GAMES.hall  = { name: "Sala slot", price: 0 };
+GAMES.slot5 = { name: "Slot", price: 0 };
+const PARENT = { slot: "hall", slot5: "hall" };
 const THEMES = [
   { id: "classico", name: "Classico", desc: "Antracite e verde Betpassion", price: 0 },
   { id: "giorno",   name: "Giorno",   desc: "Fondo bianco, per giocare di giorno", price: 2000 },
@@ -559,7 +677,7 @@ const KEY = "bpff_state_v1";
 let S = null;
 
 function defaultState() {
-  return { coins: START_COINS, owned: { blackjack: false, classico: true, giorno: false, stadio: false },
+  return { coins: START_COINS, owned: { blackjack: false, classico: true, giorno: false, stadio: false, s_stadium: false, s_natale: false },
            theme: "classico", lastDaily: "", lastRefill: "", played: 0, best: 0, rHistory: [] };
 }
 function migrate(s) {
@@ -648,13 +766,13 @@ function celebrate(fromEl, win, stake) {
 $("bigwin").onclick = () => $("bigwin").classList.remove("show");
 
 /* ===== Fiches ===== */
-const bet = { slot: 10, roulette: 10, blackjack: 10 };
+const bet = { slot: 10, roulette: 10, blackjack: 10, slot5: 10 };
 const chipHTML = (v, extra = "") => `<button class="chip c${v} ${extra}" data-v="${v}" aria-label="Fiche da ${v}"><span>${v}</span></button>`;
 function renderChips() {
   document.querySelectorAll(".chips").forEach(box => {
     const g = box.dataset.game;
     box.innerHTML = BET_STEPS.map(v => chipHTML(v, bet[g] === v ? "active" : "")).join("");
-    box.querySelectorAll(".chip").forEach(b => b.onclick = () => { if (busy) return; bet[g] = +b.dataset.v; tap(); renderChips(); renderBetSpot(); });
+    box.querySelectorAll(".chip").forEach(b => b.onclick = () => { if (busy) return; bet[g] = +b.dataset.v; tap(); renderChips(); renderBetSpot(); if (g === "slot5" && s5.id) renderPay5(); });
   });
 }
 function canBet(amount) {
@@ -671,15 +789,18 @@ function go(id) {
   document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
   $("titleArea").innerHTML = id === "lobby"
     ? `<img class="logo-img dark-bg" src="assets/logo-betpassionfun.png" alt="BetpassionFun"><img class="logo-img light-bg" src="assets/logo-betpassionfun-light.png" alt="BetpassionFun">`
-    : `<button class="back" id="backBtn">${use("i-back")}${GAMES[id].name}</button>`;
-  if (id !== "lobby") $("backBtn").onclick = () => go("lobby");
+    : `<button class="back" id="backBtn">${use("i-back")}${id === "slot5" ? SLOTS5[s5.id].name : GAMES[id].name}</button>`;
+  if (id !== "lobby") $("backBtn").onclick = () => go(PARENT[id] || "lobby");
+  current = id;
   if (tg && tg.BackButton) { try { id === "lobby" ? tg.BackButton.hide() : tg.BackButton.show(); } catch (e) {} }
   if (id === "lobby") renderLobby();
   if (id === "shop") renderShop();
+  if (id === "hall") renderHall();
   if (id === "roulette") drawWheelFrame();
   window.scrollTo(0, 0);
 }
-if (tg && tg.BackButton) { try { tg.BackButton.onClick(() => go("lobby")); } catch (e) {} }
+let current = "lobby";
+if (tg && tg.BackButton) { try { tg.BackButton.onClick(() => go(PARENT[current] || "lobby")); } catch (e) {} }
 
 /* =========================================================
    LOBBY
@@ -698,9 +819,9 @@ function renderLobby() {
 
   const bjLocked = !S.owned.blackjack;
   $("games").innerHTML = `
-    <button class="game wide" data-g="slot">
+    <button class="game wide" data-g="hall">
       <div class="art a-slot"><div class="mini-cab"><div class="win"><span>${use("s-seven")}</span><span>${use("s-heart")}</span><span>${use("s-seven")}</span></div></div></div>
-      <div class="meta"><div class="name">Slot</div><div class="desc">${GAMES.slot.desc}</div><span class="btn3d play">GIOCA</span></div>
+      <div class="meta"><div class="name">Sala slot</div><div class="desc">${GAMES.hall.desc}</div><span class="btn3d play">ENTRA</span></div>
     </button>
     <button class="game" data-g="roulette">
       <div class="art a-roulette"><canvas class="mini-wheel-canvas" id="miniWheel" width="256" height="256"></canvas></div>
@@ -1029,6 +1150,213 @@ $("rouBtn").onclick = () => {
     busy = false; $("rouBtn").disabled = false;
   });
 };
+
+/* ===SLOT5-ENGINE-START=== */
+/* Motore slot 5 rulli x 3 righe, 10 linee. Jolly sostituisce tutto tranne il bonus. */
+const LINES = [
+  [1,1,1,1,1], [0,0,0,0,0], [2,2,2,2,2], [0,1,2,1,0], [2,1,0,1,2],
+  [0,0,1,2,2], [2,2,1,0,0], [1,0,0,0,1], [1,2,2,2,1], [1,0,1,2,1],
+];
+const SLOTS5 = {
+  s_stadium: {
+    name: "Ippo Stadium", price: 2000, feature: "freespins",
+    syms: {
+      flag:  { w: 15, pay: [0, 0, 8, 25, 90] },
+      timer: { w: 14, pay: [0, 0, 8, 25, 90] },
+      scarf: { w: 12, pay: [0, 0, 12, 35, 130] },
+      light: { w: 10, pay: [0, 0, 18, 55, 180] },
+      ball:  { w: 8,  pay: [0, 0, 22, 75, 260] },
+      var:   { w: 6,  pay: [0, 0, 32, 110, 440] },
+      cup:   { w: 4,  pay: [0, 0, 55, 220, 880] },
+      wild:  { w: 2,  pay: [0, 0, 110, 440, 2200] },
+      bonus: { w: 2,  pay: [0, 0, 0, 0, 0] },
+    },
+    freeSpins: 8, fsMult: 2,
+  },
+  s_natale: {
+    name: "Natale con Ippo", price: 1500, feature: "pick", seasonal: true,
+    syms: {
+      ornament: { w: 15, pay: [0, 0, 8, 25, 90] },
+      bell:     { w: 14, pay: [0, 0, 8, 25, 90] },
+      candy:    { w: 12, pay: [0, 0, 12, 35, 130] },
+      stocking: { w: 10, pay: [0, 0, 18, 55, 180] },
+      tree:     { w: 8,  pay: [0, 0, 22, 75, 260] },
+      snowman:  { w: 6,  pay: [0, 0, 32, 110, 440] },
+      star:     { w: 4,  pay: [0, 0, 55, 220, 880] },
+      wild:     { w: 2,  pay: [0, 0, 110, 440, 2200] },
+      bonus:    { w: 2,  pay: [0, 0, 0, 0, 0] },
+    },
+    pickPrizes: [[8, 30], [12, 30], [15, 20], [20, 12], [30, 6], [60, 2]],   // [moltiplicatore della puntata, peso]
+  },
+};
+function s5Bag(cfg) {
+  if (!cfg._bag) cfg._bag = Object.entries(cfg.syms).flatMap(([id, s]) => Array(s.w).fill(id));
+  return cfg._bag;
+}
+function s5Draw(cfg, rnd) { const b = s5Bag(cfg); return b[rnd(b.length)]; }
+function s5Grid(cfg, rnd) { return [0,1,2,3,4].map(() => [s5Draw(cfg, rnd), s5Draw(cfg, rnd), s5Draw(cfg, rnd)]); }
+/* valuta la griglia: restituisce vincite per linea (in multipli della puntata per linea) e numero di bonus */
+function s5Eval(cfg, grid) {
+  const wins = [];
+  LINES.forEach((line, li) => {
+    const seq = line.map((row, col) => grid[col][row]);
+    if (seq[0] === "bonus") return;
+    let base = seq.find(s => s !== "wild") || "wild";
+    if (base === "bonus") base = "wild";
+    let count = 0;
+    for (const s of seq) { if (s === base || s === "wild") count++; else break; }
+    // conta anche la serie di soli jolly, se paga di più
+    let wc = 0; for (const s of seq) { if (s === "wild") wc++; else break; }
+    let pay = cfg.syms[base].pay[count - 1] || 0, sym = base, n = count;
+    const wpay = cfg.syms.wild.pay[wc - 1] || 0;
+    if (wpay > pay) { pay = wpay; sym = "wild"; n = wc; }
+    if (pay > 0) wins.push({ line: li, sym, n, pay });
+  });
+  const bonus = grid.flat().filter(s => s === "bonus").length;
+  return { wins, total: wins.reduce((a, w) => a + w.pay, 0), bonus };
+}
+function s5PickPrize(cfg, rnd) {
+  const tot = cfg.pickPrizes.reduce((a, p) => a + p[1], 0); let r = rnd(tot);
+  for (const [x, w] of cfg.pickPrizes) { if (r < w) return x; r -= w; }
+  return cfg.pickPrizes[0][0];
+}
+/* ===SLOT5-ENGINE-END=== */
+
+/* =========================================================
+   SALA SLOT E SLOT 5 RULLI
+   ========================================================= */
+const S5_THEME = { s_stadium: "stadium", s_natale: "natale" };
+const natalOpen = () => { const d = new Date(), m = d.getMonth(), g = d.getDate(); return m === 11 || (m === 0 && g <= 6); };
+let s5 = { id: null, grid: null, fsLeft: 0, fsDone: 0, fsWin: 0, fsBet: 0 };
+const s5Src = (id, sym) => sym === "wild" ? (id === "s_natale" ? "assets/natale/wild.webp" : "assets/ippo-head.webp") : `assets/${S5_THEME[id]}/${sym}.svg`;
+const cell5 = (id, sym) => `<div class="cell5 ${sym === "wild" || sym === "bonus" ? sym : ""}"><img src="${s5Src(id, sym)}" alt=""></div>`;
+
+function renderHall() {
+  const natale = natalOpen();
+  const card = (key, art, name, desc, tags, locked, price, off) => `
+    <button class="hall-card ${locked ? "locked" : ""} ${off ? "off" : ""}" data-h="${key}">
+      <div class="art ${art.cls}">${art.html}</div>
+      <div class="meta"><div class="name">${name}</div><div class="desc">${desc}</div><div class="tags">${tags}</div>
+      ${off ? `<span class="price">Torna a dicembre</span>` : locked ? `<span class="price">${use("i-lock")}${fmt(price)}</span>` : `<span class="btn3d play">GIOCA</span>`}</div>
+    </button>`;
+  let h = card("slot", { cls: "h-classic", html: `<div class="mini-cab" style="width:130px"><div class="win"><span>${use("s-seven")}</span><span>${use("s-heart")}</span><span>${use("s-seven")}</span></div></div>` },
+    "Frutta classica", "Tre rulli, una linea. Tre cuori pagano 100 volte.", "<span>3 rulli</span>", false);
+  h += card("s_stadium", { cls: "h-stadium", html: `<img class="side-ico" src="assets/stadium/cup.svg" style="left:10px;top:14px;transform:rotate(-12deg)"><img class="side-ico" src="assets/stadium/ball.svg" style="right:8px;bottom:12px"><img class="big-head" src="assets/ippo-head.webp" alt="">` },
+    "Ippo Stadium", "5 rulli e 10 linee. Ippo è il jolly, 3 porte danno 8 giri gratis con vincite doppie.", "<span>5 rulli</span><span>Giri gratis</span>", !S.owned.s_stadium, SLOTS5.s_stadium.price);
+  h += card("s_natale", { cls: "h-natale", html: `<img class="side-ico" src="assets/natale/tree.svg" style="left:8px;bottom:10px"><img class="side-ico" src="assets/natale/bonus.svg" style="right:8px;top:12px;transform:rotate(10deg)"><img class="big-head" src="assets/natale/wild.webp" alt="">` },
+    "Natale con Ippo", "5 rulli e 10 linee. 3 regali aprono il gioco bonus: scegli un pacco e vinci.", `<span class="hot">Solo fino al 6 gennaio</span><span>Gioco bonus</span>`, !S.owned.s_natale, SLOTS5.s_natale.price, !natale);
+  $("hallList").innerHTML = h;
+  $("hallList").querySelectorAll("[data-h]").forEach(b => b.onclick = () => {
+    const k = b.dataset.h; tap();
+    if (k === "slot") return go("slot");
+    if (k === "s_natale" && !natale) { toast("Natale con Ippo torna a dicembre"); return; }
+    if (!S.owned[k]) return buy(k, SLOTS5[k].price, SLOTS5[k].name, renderHall);
+    openSlot5(k);
+  });
+}
+function openSlot5(id) {
+  s5.id = id; s5.grid = s5Grid(SLOTS5[id], rnd);
+  const cab = $("cab5"); cab.className = "cabinet c5 t-" + S5_THEME[id];
+  const deco = id === "s_stadium" ? "assets/stadium/light.svg" : "assets/natale/star.svg";
+  $("m5title").innerHTML = `<img src="${deco}" alt="">${SLOTS5[id].name.toUpperCase()}<img src="${deco}" alt="" style="transform:scaleX(-1)">`;
+  $("b5t").innerHTML = $("b5b").innerHTML = "<i></i>".repeat(16);
+  s5.grid.forEach((col, i) => drawReel5(i, col, 0, false));
+  $("lines5").innerHTML = ""; $("fsBanner").classList.remove("on");
+  setResult("s5Msg", "Scegli la puntata e gira", false);
+  renderPay5(); go("slot5");
+}
+function drawReel5(i, list, offset, animate, dur) {
+  const strip = $("s5r" + i);
+  strip.style.transition = "none"; strip.innerHTML = list.map(sym => cell5(s5.id, sym)).join(""); strip.style.transform = "translateY(0)";
+  if (animate) { void strip.offsetHeight; strip.style.transition = `transform ${dur}ms cubic-bezier(.12,.7,.22,1.05)`; strip.style.transform = `translateY(${-offset * 72}px)`; }
+}
+function renderPay5() {
+  const cfg = SLOTS5[s5.id], lb = bet.slot5 / 10;
+  const order = Object.keys(cfg.syms).filter(k => k !== "bonus").reverse();
+  $("pay5").innerHTML = `<div class="r h"><span></span><span>3 uguali</span><span>4 uguali</span><span>5 uguali</span></div>` +
+    order.map(k => `<div class="r"><img src="${s5Src(s5.id, k)}" alt=""><span class="num">${fmt(Math.round(cfg.syms[k].pay[2] * lb))}</span><span class="num">${fmt(Math.round(cfg.syms[k].pay[3] * lb))}</span><span class="num">${fmt(Math.round(cfg.syms[k].pay[4] * lb))}</span></div>`).join("");
+  $("p5note").innerHTML = s5.id === "s_stadium"
+    ? `Le combinazioni pagano da sinistra a destra su 10 linee. <b>Ippo è il jolly</b> e sostituisce ogni simbolo tranne la porta. <b>3 o più porte</b> ovunque danno <b>8 giri gratis</b> con vincite raddoppiate.`
+    : `Le combinazioni pagano da sinistra a destra su 10 linee. <b>Ippo con il cappello è il jolly</b> e sostituisce ogni simbolo tranne il regalo. <b>3 o più regali</b> ovunque aprono il <b>gioco bonus</b>: scegli un pacco e vinci da 8 a 60 volte la puntata.`;
+}
+function showLines(wins) {
+  const colors = ["#FFFFFF", "#50AE3A", "#C8102E", "#989898"];
+  $("lines5").innerHTML = wins.map((w, i) => `<polyline stroke="${colors[i % colors.length]}" points="${LINES[w.line].map((r, c) => `${c * 100 + 50},${r * 100 + 50}`).join(" ")}"/>`).join("");
+  wins.forEach(w => LINES[w.line].slice(0, w.n).forEach((r, c) => { const st = $("s5r" + c); st.children[st.children.length - 3 + r].classList.add("hit"); }));
+}
+function spin5(free) {
+  const cfg = SLOTS5[s5.id], stake = free ? s5.fsBet : bet.slot5;
+  if (!free) { if (busy || !canBet(stake)) return; addCoins(-stake, false); }
+  busy = true; $("s5Btn").disabled = true; tap();
+  $("lines5").innerHTML = ""; $("cab5").classList.add("spinning");
+  if (!free) setResult("s5Msg", "Buona fortuna!", false);
+  const grid = s5Grid(cfg, rnd);
+  const T0 = free ? 650 : 900, TS = free ? 160 : 260;          // i giri gratis sono più rapidi
+  grid.forEach((col, i) => {
+    const list = [...s5.grid[i], ...Array.from({ length: 14 + i * 5 }, () => s5Draw(cfg, rnd)), ...col];
+    drawReel5(i, list, list.length - 3, true, T0 + i * TS);
+    setTimeout(tap, T0 + i * TS);
+  });
+  s5.grid = grid;
+  setTimeout(() => {
+    $("cab5").classList.remove("spinning");
+    const r = s5Eval(cfg, grid), mult = free ? cfg.fsMult : 1;
+    const win = Math.round(r.total * stake / 10 * mult);
+    if (win) { addCoins(win); showLines(r.wins); }
+    if (free) s5.fsWin += win;
+    if (r.bonus >= 3) { grid.forEach((col, c) => col.forEach((sym, row) => { if (sym === "bonus") { const st = $("s5r" + c); st.children[st.children.length - 3 + row].classList.add("hit"); } })); }
+    if (!free) recordWin(win);
+    const afterSpin = () => {
+      if (r.bonus >= 3 && cfg.feature === "freespins") {
+        if (!free) { s5.fsLeft = 0; s5.fsDone = 0; s5.fsWin = win; s5.fsBet = stake; }
+        s5.fsLeft += cfg.freeSpins; haptic("success");
+        setResult("s5Msg", free ? `+${cfg.freeSpins} giri gratis!` : `${cfg.freeSpins} giri gratis con vincite doppie!`, true);
+      }
+      if (s5.fsLeft > 0) {
+        s5.fsLeft--; s5.fsDone++;
+        $("fsBanner").textContent = `GIRO GRATIS ${s5.fsDone} DI ${s5.fsDone + s5.fsLeft} · VINCITE ×${cfg.fsMult}`; $("fsBanner").classList.add("on");
+        setTimeout(() => spin5(true), 800);
+        return;
+      }
+      if (free) {
+        $("fsBanner").classList.remove("on");
+        setResult("s5Msg", s5.fsWin ? `Giri gratis finiti: hai vinto ${fmt(s5.fsWin)} monete!` : "Giri gratis finiti", !!s5.fsWin);
+        if (s5.fsWin) { celebrate($("s5Msg"), s5.fsWin, s5.fsBet); ippoReact(true); }
+        recordWin(s5.fsWin);
+      } else if (r.bonus >= 3 && cfg.feature === "pick") {
+        setResult("s5Msg", win ? `Vinci ${fmt(win)} monete e il gioco bonus!` : "Gioco bonus!", true);
+        setTimeout(() => openPick(stake), 900); return;
+      } else if (win) {
+        setResult("s5Msg", `Hai vinto ${fmt(win)} monete!`, true); celebrate($("s5Msg"), win, stake); ippoReact(true);
+      } else setResult("s5Msg", "Niente questa volta, ritenta", false);
+      busy = false; $("s5Btn").disabled = false;
+    };
+    setTimeout(afterSpin, win || r.bonus >= 3 ? 700 : 0);
+  }, T0 + 4 * TS + 120);
+}
+$("s5Btn").onclick = () => spin5(false);
+
+function openPick(stake) {
+  const cfg = SLOTS5[s5.id];
+  $("gifts").innerHTML = [0, 1, 2].map(i => `<button class="gift" data-i="${i}"><img src="assets/natale/bonus.svg" alt="Regalo"></button>`).join("");
+  $("pickOk").classList.remove("on"); $("pick").classList.add("show");
+  $("gifts").querySelectorAll(".gift").forEach(g => g.onclick = () => {
+    if ($("pickOk").classList.contains("on")) return;
+    const x = s5PickPrize(cfg, rnd), prize = x * stake; tap();
+    $("gifts").querySelectorAll(".gift").forEach(o => {
+      let v = x; if (o !== g) { do { v = s5PickPrize(cfg, rnd); } while (v === x); }
+      o.innerHTML = `<span class="x">×${v}</span><span class="c">${fmt(v * stake)} monete</span>`;
+      o.classList.add(o === g ? "chosen" : "other");
+    });
+    addCoins(prize); haptic("success");
+    $("pickOk").classList.add("on");
+    $("pickOk").onclick = () => {
+      $("pick").classList.remove("show");
+      setResult("s5Msg", `Nel regalo c'erano ${fmt(prize)} monete!`, true); celebrate($("s5Msg"), prize, stake); ippoReact(true);
+      recordWin(prize); busy = false; $("s5Btn").disabled = false;
+    };
+  });
+}
 
 /* =========================================================
    BLACKJACK
