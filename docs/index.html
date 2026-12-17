@@ -478,6 +478,61 @@ footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background:
   padding: 7px 16px calc(7px + env(safe-area-inset-bottom)); font-size: 10.5px; line-height: 1.35; text-align: center; border-top: 1px solid rgba(80,174,58,.5); }
 footer b { color: #50AE3A; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* =========================================================
+   CORREZIONI IMPAGINAZIONE (schermi stretti, testi lunghi)
+   ========================================================= */
+html, body { overflow-x: clip; }
+body .app { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+/* barra superiore: fondo pieno, titolo su una riga */
+body .topbar { background: var(--bg); box-shadow: 0 8px 12px -8px rgba(0,0,0,.55); gap: 8px; }
+body.theme-giorno .topbar { background: var(--bg); box-shadow: 0 8px 12px -8px rgba(0,0,0,.15); }
+body #titleArea { flex: 1; min-width: 0; }
+body .logo-img { max-width: 100%; height: auto; max-height: 28px; }
+body .topbar .back { max-width: 100%; min-width: 0; font-size: 20px; }
+body .topbar .back svg { flex: none; }
+body .topbar .back .bk-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+body .audio-btn { flex: none; margin: 0; }
+body .wallet { flex: none; }
+/* lobby */
+body .bonus .txt strong { white-space: nowrap; }
+body .game .meta { flex: 1; display: flex; flex-direction: column; }
+body .game .play, body .game .price { margin-top: auto; }
+body .game .desc { margin-bottom: 8px; }
+/* sala slot */
+body .hall-card .meta { min-width: 0; }
+/* insegna delle slot a 5 rulli */
+body #m5title { display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; max-width: 100%; }
+body #m5title img { flex: none; }
+/* blackjack */
+body .bj-table .who { padding: 0 14px; }
+body .bj-table .arc { padding: 0 10px; text-wrap: balance; }
+body .bj-actions button { font-size: 21px; padding: 0 4px; }
+/* roulette */
+body .bet-total { flex: none; min-width: 64px; }
+@media (max-width: 400px) { body .bet-bar { gap: 6px; } body .bet-bar .btn-dark { padding-left: 10px; padding-right: 10px; font-size: 15px; } }
+/* gratta, più o meno */
+body .gr-btns .cta, body .gr-btns button { font-size: 16px; white-space: nowrap; padding: 0 6px; }
+body .hl-btns button { font-size: 20px; padding: 0 6px; }
+body #hlStart { white-space: nowrap; }
+/* grande vincita */
+body .bigwin .t1 { white-space: nowrap; }
+@media (max-width: 400px) {
+  body .wallet { padding: 3px 11px 3px 3px; gap: 6px; }
+  body .wallet svg { width: 26px; height: 26px; }
+  body .wallet .num { font-size: 20px; }
+  body .audio-btn { width: 36px; height: 36px; }
+  body .topbar .back { font-size: 18px; }
+  body .bonus .txt strong { font-size: 20px; }
+  body .bonus .go { font-size: 17px; padding-left: 14px; padding-right: 14px; }
+  body .game .name { font-size: 22px; }
+  body .hall-card .name { font-size: 23px; }
+  body .marquee { font-size: 22px; }
+  body .c5 .marquee img { width: 24px; height: 24px; }
+  body #hlStart { font-size: 22px; }
+  body .bigwin .t1 { font-size: 36px; }
+  body .bigwin .t2 { font-size: 54px; }
+}
 </style>
 </head>
 <body class="theme-classico">
@@ -803,7 +858,7 @@ function go(id) {
   document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
   $("titleArea").innerHTML = id === "lobby"
     ? `<img class="logo-img dark-bg" src="assets/logo-betpassionfun.png" alt="BetpassionFun"><img class="logo-img light-bg" src="assets/logo-betpassionfun-light.png" alt="BetpassionFun">`
-    : `<button class="back" id="backBtn">${use("i-back")}${id === "slot5" ? SLOTS5[s5.id].name : (GAMES[id] || { name: "" }).name}</button>`;
+    : `<button class="back" id="backBtn">${use("i-back")}<span class="bk-t">${id === "slot5" ? SLOTS5[s5.id].name : (GAMES[id] || { name: "" }).name}</span></button>`;
   if (id !== "lobby") $("backBtn").onclick = () => go(PARENT[id] || "lobby");
   current = id;
   if (tg && tg.BackButton) { try { id === "lobby" ? tg.BackButton.hide() : tg.BackButton.show(); } catch (e) {} }
