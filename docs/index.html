@@ -363,6 +363,18 @@ body.theme-giorno .pay5 .r:nth-child(even) { background: rgba(26,26,26,.09); }
    ========================================================= */
 .wheel-box { position: relative; width: 310px; height: 310px; margin: 4px auto 0; }
 .wheel-box canvas { width: 100%; height: 100%; display: block; }
+#roulette .wheel-box { width: 230px; height: 230px; transition: width .55s cubic-bezier(.3,1.2,.4,1), height .55s cubic-bezier(.3,1.2,.4,1); }
+#roulette.focus .wheel-box { width: min(100%, 380px); height: min(calc(100vw - 28px), 380px); }
+#roulette .table-wrap { transform-origin: 50% 0; transition: transform .55s cubic-bezier(.3,1.1,.4,1), margin-bottom .55s cubic-bezier(.3,1.1,.4,1), opacity .4s; }
+#roulette.focus .table-wrap { transform: scale(.5); margin-bottom: calc(var(--th, 560px) * -.5); opacity: .75; }
+#roulette .bet-bar, #roulette .chips-wrap, #roulette #rouBtn { transition: opacity .35s; }
+#roulette.focus .bet-bar, #roulette.focus .chips-wrap, #roulette.focus #rouBtn { opacity: .3; pointer-events: none; }
+.wheel-res { position: absolute; left: 50%; top: 50%; width: 30%; height: 30%; transform: translate(-50%,-50%) scale(0); border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: var(--f-display); font-weight: 900; font-size: clamp(34px, 11vw, 56px); color: #FFF; border: 4px solid #FFF; box-shadow: 0 0 0 4px rgba(0,0,0,.4), 0 0 30px rgba(255,255,255,.6); opacity: 0; transition: transform .45s cubic-bezier(.2,1.6,.4,1), opacity .3s; pointer-events: none; }
+.wheel-res.show { transform: translate(-50%,-50%) scale(1); opacity: 1; }
+.wheel-res.r { background: radial-gradient(circle at 35% 30%, #e0334f, #C8102E 60%, #7a0a1c); }
+.wheel-res.b { background: radial-gradient(circle at 35% 30%, #4a4a4a, #1A1A1A 60%, #000); }
+.wheel-res.g { background: radial-gradient(circle at 35% 30%, #7bd066, #50AE3A 60%, #3A903D); }
 .history { display: flex; justify-content: center; gap: 5px; margin-top: 10px; min-height: 26px; }
 .history span { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
   font-family: var(--f-display); font-weight: 800; font-size: 14px; color: #FFF; background: #000; border: 1px solid rgba(255,255,255,.25); }
@@ -651,7 +663,7 @@ body .bigwin .t1 { white-space: nowrap; }
 
   <!-- ===== ROULETTE ===== -->
   <section class="screen" id="roulette">
-    <div class="wheel-box"><canvas id="wheelCanvas" width="620" height="620"></canvas></div>
+    <div class="wheel-box"><canvas id="wheelCanvas" width="900" height="900"></canvas><div class="wheel-res" id="wheelRes"></div></div>
     <div class="history" id="history"></div>
     <div class="result" id="rouMsg">Tocca il tavolo per piazzare le fiches</div>
     <div class="table-wrap"><div class="rtable" id="rtable"></div></div>
@@ -1048,8 +1060,13 @@ function buildRotor(size) {
     x.beginPath(); x.arc(0, 0, rO, a0, a1); x.arc(0, 0, rPocket, a1, a0, true); x.closePath(); x.fillStyle = base; x.fill();
     // fondo tasca più scuro
     x.beginPath(); x.arc(0, 0, rNum - R * .01, a0, a1); x.arc(0, 0, rPocket, a1, a0, true); x.closePath(); x.fillStyle = "rgba(0,0,0,.35)"; x.fill();
+    // lucido sulla fascia dei numeri
+    const pg = x.createRadialGradient(0, 0, rNum, 0, 0, rO);
+    pg.addColorStop(0, "rgba(255,255,255,0)"); pg.addColorStop(.55, "rgba(255,255,255,.16)"); pg.addColorStop(1, "rgba(255,255,255,0)");
+    x.beginPath(); x.arc(0, 0, rO, a0, a1); x.arc(0, 0, rNum, a1, a0, true); x.closePath(); x.fillStyle = pg; x.fill();
     // numero
     x.save(); x.rotate(k * STEP); x.fillStyle = "#FFFFFF"; x.font = `800 ${R * .072}px "Barlow Condensed", "Arial Narrow", sans-serif`;
+    x.shadowColor = "rgba(0,0,0,.6)"; x.shadowBlur = R * .008; x.shadowOffsetY = R * .004;
     x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(n), 0, -(rO + rNum) / 2 - R * .005); x.restore();
   });
   // ombreggiatura conica del rotore
@@ -1099,7 +1116,23 @@ function drawWheelFrame() {
   x.clearRect(0, 0, size, size);
   x.drawImage(bowlImg, 0, 0);
   x.save(); x.translate(R, R); x.rotate(wheel.angle); x.drawImage(rotorImg, -R, -R); x.restore();
-  if (wheel.ball) { x.save(); x.translate(R, R); drawBall(x, R, wheel.ball.ang, wheel.ball.rad); x.restore(); }
+  if (wheel.win != null) {
+    const k = ORDER.indexOf(wheel.win), a = wheel.angle + k * STEP - Math.PI / 2, pulse = .55 + .45 * Math.sin(performance.now() / 160);
+    x.save(); x.translate(R, R);
+    x.beginPath(); x.arc(0, 0, R * .745, a - STEP / 2, a + STEP / 2); x.arc(0, 0, R * .53, a + STEP / 2, a - STEP / 2, true); x.closePath();
+    x.fillStyle = `rgba(255,255,255,${.25 * pulse})`; x.fill();
+    x.lineWidth = R * .014; x.strokeStyle = `rgba(255,255,255,${.6 + .4 * pulse})`; x.shadowColor = "#50AE3A"; x.shadowBlur = R * .06; x.stroke();
+    x.restore();
+  }
+  if (wheel.ball) {
+    x.save(); x.translate(R, R);
+    if (wheel.ball.trail) for (let i = 4; i >= 1; i--) { x.globalAlpha = .1 * (5 - i) / 4; drawBall(x, R, wheel.ball.ang + wheel.ball.trail * i, wheel.ball.rad); }
+    x.globalAlpha = 1; drawBall(x, R, wheel.ball.ang, wheel.ball.rad); x.restore();
+  }
+  // luce dall'alto sul vetro della ruota
+  const gl = x.createRadialGradient(R * .62, R * .5, R * .05, R * .8, R * .7, R * 1.05);
+  gl.addColorStop(0, "rgba(255,255,255,.16)"); gl.addColorStop(.5, "rgba(255,255,255,.03)"); gl.addColorStop(1, "rgba(0,0,0,0)");
+  x.beginPath(); x.arc(R, R, R * .93, 0, Math.PI * 2); x.fillStyle = gl; x.fill();
 }
 function drawMiniWheel() {
   const cv = $("miniWheel"); if (!cv) return;
@@ -1123,7 +1156,8 @@ function spinWheel(n, done) {
       const d = Math.min(1, (t - .55) / .3);
       rad = .815 - (.815 - .585) * d + Math.sin(d * Math.PI * 3) * .025 * (1 - d);
     }
-    wheel.ball = { ang, rad };
+    const sp = turns * 2.2 * Math.pow(1 - tb, 1.2) / (T / 16.7) * (t < .82 ? 1 : 0);
+    wheel.ball = { ang, rad, trail: Math.min(.09, sp * .6) };
     drawWheelFrame();
     if (t < 1) requestAnimationFrame(frame); else done();
   };
@@ -1208,10 +1242,15 @@ $("rouBtn").onclick = () => {
   S.coins -= total; save(); emit("bet", { game: "roulette", amount: total });
   sfx("ball", 5200);
   window.scrollTo({ top: 0, behavior: "smooth" });
+  const rou = $("roulette"); rou.style.setProperty("--th", $("rtable").parentElement.offsetHeight + "px");
+  wheel.win = null; $("wheelRes").className = "wheel-res"; rou.classList.add("focus");
   $("rtable").querySelectorAll(".rc.win").forEach(e => e.classList.remove("win"));
   setResult("rouMsg", "Rien ne va plus…", false);
   const n = rnd(37);
   spinWheel(n, () => {
+    wheel.win = n;
+    const res = $("wheelRes"); res.textContent = n; res.className = "wheel-res show " + (n === 0 ? "g" : REDS.has(n) ? "r" : "b");
+    const glow = () => { if (wheel.win !== n) return; drawWheelFrame(); if (rou.classList.contains("focus")) requestAnimationFrame(glow); }; glow();
     let win = 0;
     for (const [k, v] of Object.entries(placed)) if (betWins(k, n)) win += v * betMult(k);
     S.rHistory.unshift(n); S.rHistory = S.rHistory.slice(0, 12);
@@ -1221,7 +1260,10 @@ $("rouBtn").onclick = () => {
     if (win) { addCoins(win); haptic("success"); setResult("rouMsg", `${label}: vinci ${fmt(win)} monete!`, true); celebrate($("rouMsg"), win, total); ippoReact(true); }
     else { save(); renderCoins(); setResult("rouMsg", `${label}. Ritenta!`, false); ippoReact(false); }
     recordWin(win); renderHistory(); renderBets();
-    busy = false; $("rouBtn").disabled = false;
+    setTimeout(() => {
+      rou.classList.remove("focus"); res.classList.remove("show");
+      setTimeout(() => { busy = false; $("rouBtn").disabled = false; }, 450);
+    }, win ? 2300 : 1700);
     emit("round", { game: "roulette", stake: total, win, straight: Object.keys(placed).filter(k => k.startsWith("n")).length, number: n });
   });
 };
@@ -1572,5 +1614,7 @@ window.addEventListener("DOMContentLoaded", () => load().then(state => {
 <script src="js/audio.js"></script>
 <script src="js/progress.js"></script>
 <script src="js/games.js"></script>
+<script src="js/slotsx-engine.js"></script>
+<script src="js/slotsx.js"></script>
 </body>
 </html>
