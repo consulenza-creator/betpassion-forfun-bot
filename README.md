@@ -34,3 +34,13 @@ $env:BOT_TOKEN="123456:ABC..."
 $env:WEBAPP_URL="https://tuo-utente.github.io/forfun/"
 python bot.py
 ```
+
+## Struttura della Mini App (cartella `docs`)
+- `index.html`: lobby, slot (classica e 5 rulli: Ippo Stadium, Natale con Ippo, Ippo Gladiatore), roulette, blackjack, negozio.
+- `js/audio.js`: musiche ed effetti generati nel browser (nessun file audio). Tasto 🔊 in alto: tutto / solo effetti / spento.
+- `js/progress.js`: livelli e XP, missioni del giorno con forziere, Ruota di Ippo, Viaggio di Ippo (mappa a tappe), Armadio (accessori).
+- `js/games.js`: Rigori di Ippo, Più o meno, Gratta di Ippo, Plinko.
+- `js/slotsx-engine.js` e `js/slotsx.js`: slot a griglia con cascate — Tasselli di Ippo (a tasselli, 1.024 modi), Gemme di Ippo (8+ uguali ovunque), Ippo Derby (gruppi di 5+).
+- `assets/`: logo, pose di Ippo, simboli delle slot.
+
+I parametri principali (premi, prezzi, livelli, probabilità) sono in cima a ogni file. Tutti i giochi restituiscono in media circa il 90% delle monete puntate.
