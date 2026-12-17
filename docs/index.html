@@ -291,6 +291,10 @@ body.theme-stadio .paytable .num { color: var(--bp-white); }
 .art.h-classic { background: radial-gradient(circle at 50% 40%, #50AE3A, #3A903D 55%, #1A1A1A); }
 .art.h-stadium { background: repeating-linear-gradient(90deg, #3A903D 0 22px, #50AE3A 22px 44px); }
 .art.h-stadium::after { content: ""; position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; border: 3px solid rgba(255,255,255,.6); border-radius: 50%; transform: translate(-50%,-50%); }
+.art.h-gladiatore { background: radial-gradient(circle at 50% 35%, #d9b48a, #7a5a3a 65%, #1A1A1A); }
+.c5.t-gladiatore { background: linear-gradient(180deg, #d9b48a, #9c7650 50%, #d9b48a); }
+.c5.t-gladiatore .marquee { background: linear-gradient(180deg, #C8102E, #7a0a1c); }
+.c5.t-gladiatore .cab-inner { background: radial-gradient(circle at 50% 0%, #9c7650, #1A1A1A 70%); }
 .art.h-natale { background: radial-gradient(circle at 50% 30%, #C8102E, #7a0a1c 70%, #1A1A1A); }
 .art.h-natale::before, .c5.t-natale .cab-inner::before { content: ""; position: absolute; inset: 0; pointer-events: none;
   background-image: radial-gradient(2px 2px at 20% 30%, #FFF 50%, transparent 51%), radial-gradient(2px 2px at 70% 20%, #FFF 50%, transparent 51%),
@@ -533,6 +537,7 @@ footer b { color: #50AE3A; }
       <div class="bubble" id="ippoSays">Ciao! Si gioca?</div>
     </div>
     <div id="bonusBox"></div>
+    <div id="hub"></div>
     <h2 class="section-title">Giochi</h2>
     <div class="games" id="games"></div>
     <div class="records">
@@ -658,7 +663,7 @@ const GAMES = {
   shop:      { name: "Negozio",   desc: "Temi e giochi da sbloccare.", price: 0 },
   hall:      { name: "Sala slot", desc: "Classica, Ippo Stadium e Natale con Ippo.", price: 0 },
 };
-GAMES.hall  = { name: "Sala slot", price: 0 };
+GAMES.hall  = { name: "Sala slot", desc: "Classica, Ippo Stadium, Natale e Gladiatore.", price: 0 };
 GAMES.slot5 = { name: "Slot", price: 0 };
 const PARENT = { slot: "hall", slot5: "hall" };
 const THEMES = [
@@ -685,13 +690,14 @@ function migrate(s) {
   if (s.theme === "chiaro" || s.theme === "notte") s.theme = "classico";
   s.owned.classico = true;
   if (!Array.isArray(s.rHistory)) s.rHistory = [];
+  emit("state", s);
   return s;
 }
 function load() {
   return new Promise(resolve => {
     const parse = v => { try { return v ? migrate(Object.assign(defaultState(), JSON.parse(v))) : null; } catch (e) { return null; } };
-    if (useCloud) tg.CloudStorage.getItem(KEY, (err, val) => resolve(parse(val) || defaultState()));
-    else { let v = null; try { v = localStorage.getItem(KEY); } catch (e) {} resolve(parse(v) || defaultState()); }
+    if (useCloud) tg.CloudStorage.getItem(KEY, (err, val) => resolve(parse(val) || migrate(defaultState())));
+    else { let v = null; try { v = localStorage.getItem(KEY); } catch (e) {} resolve(parse(v) || migrate(defaultState())); }
   });
 }
 function save() {
@@ -708,9 +714,14 @@ const today = () => new Date().toISOString().slice(0, 10);
 const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
 const fmt = n => n.toLocaleString("it-IT");
 const haptic = t => { try { tg.HapticFeedback.notificationOccurred(t); } catch (e) {} };
-const tap = () => { try { tg.HapticFeedback.impactOccurred("light"); } catch (e) {} };
+const tap = () => { sfx("tap"); try { tg.HapticFeedback.impactOccurred("light"); } catch (e) {} };
 const use = (id, extra = "") => `<svg ${extra}><use href="#${id}"/></svg>`;
 let busy = false;
+/* bus di eventi: i moduli (audio, progressi, giochi extra) si agganciano qui */
+const HOOKS = {};
+const on = (ev, fn) => (HOOKS[ev] = HOOKS[ev] || []).push(fn);
+const emit = (ev, d) => (HOOKS[ev] || []).forEach(fn => { try { fn(d); } catch (e) { console.error(ev, e); } });
+let sfx = () => {};   // sostituita da js/audio.js
 
 /* saldo mostrato = saldo meno le fiches già sul tavolo della roulette */
 let shownCoins = 0;
@@ -732,6 +743,7 @@ function recordWin(win) { S.played++; if (win > S.best) S.best = win; save(); }
 function setResult(id, text, win) { const el = $(id); el.textContent = text; el.className = "result" + (win ? " win" : ""); }
 /* Ippo reagisce: pollice in su quando vinci, pensieroso quando perdi */
 function ippoReact(win) {
+  if (!win) sfx("lose");
   if ($("bigwin").classList.contains("show")) return;
   const el = $("ippoReact"); el.src = win ? "assets/ippo-p4.webp" : "assets/ippo-p8.webp";
   el.classList.add("show"); clearTimeout(ippoReact._t); ippoReact._t = setTimeout(() => el.classList.remove("show"), 1700);
@@ -740,6 +752,7 @@ function ippoReact(win) {
 
 /* monete che volano verso il portafoglio */
 function coinBurst(fromEl, count = 12) {
+  sfx("coins");
   const a = fromEl.getBoundingClientRect(), b = $("wallet").getBoundingClientRect();
   const x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = b.left + 18, y1 = b.top + b.height / 2;
   for (let i = 0; i < count; i++) {
@@ -757,6 +770,7 @@ function coinBurst(fromEl, count = 12) {
   }
 }
 function celebrate(fromEl, win, stake) {
+  sfx(win >= stake * BIG_WIN_X ? "bigwin" : "win");
   coinBurst(fromEl, Math.min(22, 6 + Math.round(Math.log2(win / stake + 1) * 4)));
   if (win >= stake * BIG_WIN_X) {
     $("bigwinAmt").textContent = "+" + fmt(win); $("bigwin").classList.add("show");
@@ -789,7 +803,7 @@ function go(id) {
   document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
   $("titleArea").innerHTML = id === "lobby"
     ? `<img class="logo-img dark-bg" src="assets/logo-betpassionfun.png" alt="BetpassionFun"><img class="logo-img light-bg" src="assets/logo-betpassionfun-light.png" alt="BetpassionFun">`
-    : `<button class="back" id="backBtn">${use("i-back")}${id === "slot5" ? SLOTS5[s5.id].name : GAMES[id].name}</button>`;
+    : `<button class="back" id="backBtn">${use("i-back")}${id === "slot5" ? SLOTS5[s5.id].name : (GAMES[id] || { name: "" }).name}</button>`;
   if (id !== "lobby") $("backBtn").onclick = () => go(PARENT[id] || "lobby");
   current = id;
   if (tg && tg.BackButton) { try { id === "lobby" ? tg.BackButton.hide() : tg.BackButton.show(); } catch (e) {} }
@@ -797,6 +811,7 @@ function go(id) {
   if (id === "shop") renderShop();
   if (id === "hall") renderHall();
   if (id === "roulette") drawWheelFrame();
+  emit("screen", id);
   window.scrollTo(0, 0);
 }
 let current = "lobby";
@@ -849,10 +864,11 @@ function renderLobby() {
   $("ippoSays").textContent = lines[rnd(lines.length)];
   $("statPlayed").textContent = fmt(S.played);
   $("statBest").textContent = fmt(S.best);
+  emit("lobby");
 }
 function buy(id, price, name, after) {
   if (available() < price) { toast(`Ti mancano ${fmt(price - available())} monete per ${name}`); haptic("error"); return; }
-  S.owned[id] = true; addCoins(-price); haptic("success"); toast(`${name} sbloccato`);
+  S.owned[id] = true; addCoins(-price); haptic("success"); sfx("unlock"); toast(`${name} sbloccato`);
   after && after();
 }
 
@@ -894,7 +910,8 @@ function initSlot() {
 $("slotBtn").onclick = () => {
   if (busy || !canBet(bet.slot)) return;
   busy = true; $("slotBtn").disabled = true; tap();
-  const stake = bet.slot; addCoins(-stake, false);
+  const stake = bet.slot; addCoins(-stake, false); emit("bet", { game: "slot", amount: stake });
+  sfx("spin", 1400 + 2 * 450);
   const result = [drawSym(), drawSym(), drawSym()];
   $("cabinet").classList.remove("win"); $("cabinet").classList.add("spinning");
   setResult("slotMsg", "Buona fortuna!", false);
@@ -913,6 +930,7 @@ $("slotBtn").onclick = () => {
       setResult("slotMsg", `Hai vinto ${fmt(win)} monete!`, true); celebrate($("slotMsg"), win, stake); ippoReact(true);
     } else { setResult("slotMsg", "Niente questa volta, ritenta", false); ippoReact(false); }
     recordWin(win); busy = false; $("slotBtn").disabled = false;
+    emit("round", { game: "slot", stake, win });
   }, 1400 + 2 * 450 + 100);
 };
 
@@ -1101,7 +1119,7 @@ function placeBet(key) {
   if (busy) return;
   const v = bet.roulette;
   if (available() < v) { toast("Non hai abbastanza monete per un'altra fiche"); haptic("error"); return; }
-  rBets[key] = (rBets[key] || 0) + v; rStack.push([key, v]); tap();
+  rBets[key] = (rBets[key] || 0) + v; rStack.push([key, v]); tap(); sfx("chip");
   renderBets(); renderCoins();
 }
 function renderBets() {
@@ -1132,7 +1150,8 @@ $("rouBtn").onclick = () => {
   if (!total) { toast("Tocca il tavolo per piazzare almeno una fiche"); return; }
   busy = true; $("rouBtn").disabled = true; tap();
   const placed = { ...rBets }; rLast = placed;
-  S.coins -= total; save();
+  S.coins -= total; save(); emit("bet", { game: "roulette", amount: total });
+  sfx("ball", 5200);
   window.scrollTo({ top: 0, behavior: "smooth" });
   $("rtable").querySelectorAll(".rc.win").forEach(e => e.classList.remove("win"));
   setResult("rouMsg", "Rien ne va plus…", false);
@@ -1148,6 +1167,7 @@ $("rouBtn").onclick = () => {
     else { save(); renderCoins(); setResult("rouMsg", `${label}. Ritenta!`, false); ippoReact(false); }
     recordWin(win); renderHistory(); renderBets();
     busy = false; $("rouBtn").disabled = false;
+    emit("round", { game: "roulette", stake: total, win, straight: Object.keys(placed).filter(k => k.startsWith("n")).length, number: n });
   });
 };
 
@@ -1188,6 +1208,21 @@ const SLOTS5 = {
     },
     pickPrizes: [[8, 30], [12, 30], [15, 20], [20, 12], [30, 6], [60, 2]],   // [moltiplicatore della puntata, peso]
   },
+  s_gladiatore: {
+    name: "Ippo Gladiatore", price: 4000, feature: "freespins",
+    syms: {
+      anfora:  { w: 15, pay: [0, 0, 8, 25, 90] },
+      moneta:  { w: 14, pay: [0, 0, 8, 25, 90] },
+      colonna: { w: 12, pay: [0, 0, 12, 35, 130] },
+      scudo:   { w: 10, pay: [0, 0, 18, 55, 180] },
+      spada:   { w: 8,  pay: [0, 0, 22, 75, 260] },
+      elmo:    { w: 6,  pay: [0, 0, 32, 110, 440] },
+      alloro:  { w: 4,  pay: [0, 0, 55, 220, 880] },
+      wild:    { w: 2,  pay: [0, 0, 110, 440, 2200] },
+      bonus:   { w: 2,  pay: [0, 0, 0, 0, 0] },
+    },
+    freeSpins: 6, fsMult: 3,
+  },
 };
 function s5Bag(cfg) {
   if (!cfg._bag) cfg._bag = Object.entries(cfg.syms).flatMap(([id, s]) => Array(s.w).fill(id));
@@ -1225,10 +1260,10 @@ function s5PickPrize(cfg, rnd) {
 /* =========================================================
    SALA SLOT E SLOT 5 RULLI
    ========================================================= */
-const S5_THEME = { s_stadium: "stadium", s_natale: "natale" };
+const S5_THEME = { s_stadium: "stadium", s_natale: "natale", s_gladiatore: "gladiatore" };
 const natalOpen = () => { const d = new Date(), m = d.getMonth(), g = d.getDate(); return m === 11 || (m === 0 && g <= 6); };
 let s5 = { id: null, grid: null, fsLeft: 0, fsDone: 0, fsWin: 0, fsBet: 0 };
-const s5Src = (id, sym) => sym === "wild" ? (id === "s_natale" ? "assets/natale/wild.webp" : "assets/ippo-head.webp") : `assets/${S5_THEME[id]}/${sym}.svg`;
+const s5Src = (id, sym) => sym === "wild" ? (id === "s_stadium" ? "assets/ippo-head.webp" : `assets/${S5_THEME[id]}/wild.webp`) : `assets/${S5_THEME[id]}/${sym}.svg`;
 const cell5 = (id, sym) => `<div class="cell5 ${sym === "wild" || sym === "bonus" ? "s5-" + sym : ""}"><img src="${s5Src(id, sym)}" alt=""></div>`;
 
 function renderHall() {
@@ -1245,6 +1280,8 @@ function renderHall() {
     "Ippo Stadium", "5 rulli e 10 linee. Ippo è il jolly, 3 porte danno 8 giri gratis con vincite doppie.", "<span>5 rulli</span><span>Giri gratis</span>", !S.owned.s_stadium, SLOTS5.s_stadium.price);
   h += card("s_natale", { cls: "h-natale", html: `<img class="side-ico" src="assets/natale/tree.svg" style="left:8px;bottom:10px"><img class="side-ico" src="assets/natale/bonus.svg" style="right:8px;top:12px;transform:rotate(10deg)"><img class="big-head" src="assets/natale/wild.webp" alt="">` },
     "Natale con Ippo", "5 rulli e 10 linee. 3 regali aprono il gioco bonus: scegli un pacco e vinci.", `<span class="hot">Solo fino al 6 gennaio</span><span>Gioco bonus</span>`, !S.owned.s_natale, SLOTS5.s_natale.price, !natale);
+  h += card("s_gladiatore", { cls: "h-gladiatore", html: `<img class="side-ico" src="assets/gladiatore/scudo.svg" style="left:8px;top:12px;transform:rotate(-12deg)"><img class="side-ico" src="assets/gladiatore/spada.svg" style="right:6px;bottom:10px;transform:rotate(18deg)"><img class="big-head" src="assets/gladiatore/wild.webp" alt="">` },
+    "Ippo Gladiatore", "5 rulli e 10 linee. 3 Colossei danno 6 giri gratis con vincite triple.", `<span>Giri gratis ×3</span><span>Gratis arrivando a Roma</span>`, !S.owned.s_gladiatore, SLOTS5.s_gladiatore.price);
   $("hallList").innerHTML = h;
   $("hallList").querySelectorAll("[data-h]").forEach(b => b.onclick = () => {
     const k = b.dataset.h; tap();
@@ -1257,7 +1294,7 @@ function renderHall() {
 function openSlot5(id) {
   s5.id = id; s5.grid = s5Grid(SLOTS5[id], rnd);
   const cab = $("cab5"); cab.className = "cabinet c5 t-" + S5_THEME[id];
-  const deco = id === "s_stadium" ? "assets/stadium/light.svg" : "assets/natale/star.svg";
+  const deco = { s_stadium: "assets/stadium/light.svg", s_natale: "assets/natale/star.svg", s_gladiatore: "assets/gladiatore/elmo.svg" }[id];
   $("m5title").innerHTML = `<img src="${deco}" alt="">${SLOTS5[id].name.toUpperCase()}<img src="${deco}" alt="" style="transform:scaleX(-1)">`;
   $("b5t").innerHTML = $("b5b").innerHTML = "<i></i>".repeat(16);
   s5.grid.forEach((col, i) => drawReel5(i, col, 0, false));
@@ -1275,7 +1312,9 @@ function renderPay5() {
   const order = Object.keys(cfg.syms).filter(k => k !== "bonus").reverse();
   $("pay5").innerHTML = `<div class="r h"><span></span><span>3 uguali</span><span>4 uguali</span><span>5 uguali</span></div>` +
     order.map(k => `<div class="r"><img src="${s5Src(s5.id, k)}" alt=""><span class="num">${fmt(Math.round(cfg.syms[k].pay[2] * lb))}</span><span class="num">${fmt(Math.round(cfg.syms[k].pay[3] * lb))}</span><span class="num">${fmt(Math.round(cfg.syms[k].pay[4] * lb))}</span></div>`).join("");
-  $("p5note").innerHTML = s5.id === "s_stadium"
+  $("p5note").innerHTML = s5.id === "s_gladiatore"
+    ? `Le combinazioni pagano da sinistra a destra su 10 linee. <b>Ippo Gladiatore è il jolly</b> e sostituisce ogni simbolo tranne il Colosseo. <b>3 o più Colossei</b> ovunque danno <b>6 giri gratis</b> con vincite triplicate.`
+    : s5.id === "s_stadium"
     ? `Le combinazioni pagano da sinistra a destra su 10 linee. <b>Ippo è il jolly</b> e sostituisce ogni simbolo tranne la porta. <b>3 o più porte</b> ovunque danno <b>8 giri gratis</b> con vincite raddoppiate.`
     : `Le combinazioni pagano da sinistra a destra su 10 linee. <b>Ippo con il cappello è il jolly</b> e sostituisce ogni simbolo tranne il regalo. <b>3 o più regali</b> ovunque aprono il <b>gioco bonus</b>: scegli un pacco e vinci da 8 a 60 volte la puntata.`;
 }
@@ -1286,12 +1325,13 @@ function showLines(wins) {
 }
 function spin5(free) {
   const cfg = SLOTS5[s5.id], stake = free ? s5.fsBet : bet.slot5;
-  if (!free) { if (busy || !canBet(stake)) return; addCoins(-stake, false); }
+  if (!free) { if (busy || !canBet(stake)) return; addCoins(-stake, false); emit("bet", { game: "slot5", amount: stake, id: s5.id }); }
   busy = true; $("s5Btn").disabled = true; tap();
   $("lines5").innerHTML = ""; $("cab5").classList.add("spinning");
   if (!free) setResult("s5Msg", "Buona fortuna!", false);
   const grid = s5Grid(cfg, rnd);
   const T0 = free ? 650 : 900, TS = free ? 160 : 260;          // i giri gratis sono più rapidi
+  sfx("spin", T0 + 4 * TS);
   grid.forEach((col, i) => {
     const list = [...s5.grid[i], ...Array.from({ length: 14 + i * 5 }, () => s5Draw(cfg, rnd)), ...col];
     drawReel5(i, list, list.length - 3, true, T0 + i * TS);
@@ -1306,11 +1346,13 @@ function spin5(free) {
     if (free) s5.fsWin += win;
     if (r.bonus >= 3) { grid.forEach((col, c) => col.forEach((sym, row) => { if (sym === "bonus") { const st = $("s5r" + c); st.children[st.children.length - 3 + row].classList.add("hit"); } })); }
     if (!free) recordWin(win);
+    emit("round", { game: "slot5", id: s5.id, stake, win, free, bonus: r.bonus >= 3 });
+    if (r.bonus >= 3) sfx("bonus");
     const afterSpin = () => {
       if (r.bonus >= 3 && cfg.feature === "freespins") {
         if (!free) { s5.fsLeft = 0; s5.fsDone = 0; s5.fsWin = win; s5.fsBet = stake; }
         s5.fsLeft += cfg.freeSpins; haptic("success");
-        setResult("s5Msg", free ? `+${cfg.freeSpins} giri gratis!` : `${cfg.freeSpins} giri gratis con vincite doppie!`, true);
+        setResult("s5Msg", free ? `+${cfg.freeSpins} giri gratis!` : `${cfg.freeSpins} giri gratis con vincite ×${cfg.fsMult}!`, true);
       }
       if (s5.fsLeft > 0) {
         s5.fsLeft--; s5.fsDone++;
@@ -1409,16 +1451,17 @@ function bjEnd(result) {
   if (result !== "push") ippoReact(good);
   recordWin(result === "push" ? 0 : win);
   bjMode(false); renderBetSpot();
+  emit("round", { game: "blackjack", stake: bj.stake, win, result });
 }
 $("bjDeal").onclick = () => {
   if (busy || !canBet(bet.blackjack)) return;
   bj = { stake: bet.blackjack, player: [drawCard(), drawCard()], dealer: [drawCard(), drawCard()] };
-  addCoins(-bj.stake, false); tap();
+  addCoins(-bj.stake, false); tap(); sfx("card"); emit("bet", { game: "blackjack", amount: bj.stake });
   setResult("bjMsg", "Carta o stai?", false);
   bjMode(true); renderBJ(false);
   if (total(bj.player) === 21) setTimeout(() => bjEnd(total(bj.dealer) === 21 ? "push" : "bj"), 600);
 };
-$("bjHit").onclick = () => { tap(); bj.player.push(drawCard()); renderBJ(false); if (total(bj.player) > 21) setTimeout(() => bjEnd("bust"), 400); };
+$("bjHit").onclick = () => { tap(); sfx("card"); bj.player.push(drawCard()); renderBJ(false); if (total(bj.player) > 21) setTimeout(() => bjEnd("bust"), 400); };
 function dealerPlay() {
   while (total(bj.dealer) < 17) bj.dealer.push(drawCard());
   const p = total(bj.player), d = total(bj.dealer);
@@ -1427,7 +1470,7 @@ function dealerPlay() {
 $("bjStand").onclick = () => { tap(); dealerPlay(); };
 $("bjDouble").onclick = () => {
   if (available() < bj.stake) return;
-  tap(); addCoins(-bj.stake, false); bj.stake *= 2; bj.player.push(drawCard()); renderBJ(false);
+  tap(); sfx("card"); emit("bet", { game: "blackjack", amount: bj.stake }); addCoins(-bj.stake, false); bj.stake *= 2; bj.player.push(drawCard()); renderBJ(false);
   setTimeout(() => total(bj.player) > 21 ? bjEnd("bust") : dealerPlay(), 400);
 };
 
@@ -1462,13 +1505,17 @@ function renderShop() {
 /* =========================================================
    AVVIO
    ========================================================= */
-load().then(state => {
+window.addEventListener("DOMContentLoaded", () => load().then(state => {
   S = state; applyTheme(); shownCoins = S.coins;
   renderChips(); initSlot(); buildTable(); renderBets(); renderHistory(); renderBetSpot();
+  emit("init");
   renderCoins(); go("lobby");
   // ridisegna la ruota quando il carattere è caricato, per i numeri
   if (document.fonts) document.fonts.ready.then(() => { bowlImg = null; drawWheelFrame(); drawMiniWheel(); });
-});
+}));
 </script>
+<script src="js/audio.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/games.js"></script>
 </body>
 </html>
