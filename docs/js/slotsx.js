@@ -252,6 +252,8 @@
     });
   }
 
+  window.slotxArt = id => ART[id];
+  window.openSlotX = openX;
   on("state", s => { Object.keys(CFG).forEach(k => { s.owned[k] = !!s.owned[k]; }); });
   on("screen", id => { if (id === "hall") addHallCards(); });
   on("init", () => {
