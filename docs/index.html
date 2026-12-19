@@ -491,6 +491,10 @@ footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background:
 footer b { color: #50AE3A; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 
+/* copertine 3D */
+.art .cover3d { width: 78%; max-width: 150px; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(0,0,0,.55)); position: relative; z-index: 1; }
+.game.wide .art .cover3d { width: 88%; }
+
 /* =========================================================
    CORREZIONI IMPAGINAZIONE (schermi stretti, testi lunghi)
    ========================================================= */
@@ -888,19 +892,16 @@ function renderLobby() {
       <div class="meta"><div class="name">Sala slot</div><div class="desc">${GAMES.hall.desc}</div><span class="btn3d play">ENTRA</span></div>
     </button>
     <button class="game" data-g="roulette">
-      <div class="art a-roulette"><canvas class="mini-wheel-canvas" id="miniWheel" width="256" height="256"></canvas></div>
+      <div class="art a-roulette"><img class="cover3d" src="assets/3d/covers/roulette.webp" alt=""></div>
       <div class="meta"><div class="name">Roulette</div><div class="desc">${GAMES.roulette.desc}</div><span class="btn3d play">GIOCA</span></div>
     </button>
     <button class="game ${bjLocked ? "locked" : ""}" data-g="blackjack">
-      <div class="art a-bj"><div class="mini-cards">${cardHTML({ r: "A", s: "♠" })}${cardHTML({ r: "K", s: "♥" })}</div></div>
+      <div class="art a-bj"><img class="cover3d" src="assets/3d/covers/blackjack.webp" alt=""></div>
       <div class="meta"><div class="name">Blackjack</div><div class="desc">${GAMES.blackjack.desc}</div>
       ${bjLocked ? `<span class="price">${use("i-lock")}${fmt(GAMES.blackjack.price)}</span>` : `<span class="btn3d play">GIOCA</span>`}</div>
     </button>
     <button class="game wide" data-g="shop">
-      <div class="art a-shop"><div class="coin-pile">
-        <svg style="width:54px;height:54px;left:8px;top:30px;transform:rotate(-20deg)"><use href="#i-coin"/></svg>
-        <svg style="width:64px;height:64px;left:36px;top:14px"><use href="#i-coin"/></svg>
-        <svg style="width:40px;height:40px;left:70px;top:52px;transform:rotate(25deg)"><use href="#i-coin"/></svg></div></div>
+      <div class="art a-shop"><img class="cover3d" src="assets/3d/covers/coins.webp" alt=""></div>
       <div class="meta"><div class="name">Negozio</div><div class="desc">${GAMES.shop.desc}</div><span class="btn-dark play" style="height:38px;line-height:38px;text-align:center;border-radius:11px">APRI</span></div>
     </button>`;
   $("games").querySelectorAll("[data-g]").forEach(b => b.onclick = () => {
