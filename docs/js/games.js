@@ -18,10 +18,10 @@
 
   /* ---------------- tessere in lobby ---------------- */
   const ART = {
-    rigori: `<div class="mini-goal"><img src="assets/ippo-head.webp" alt=""><img class="mb" src="assets/stadium/ball.svg" alt=""></div>`,
-    hilo: `<div class="mini-hilo"><span class="up">▲</span><div class="pc"><div class="corner">7<i>♥</i></div><div class="pip">♥</div></div><span class="dn">▼</span></div>`,
-    gratta: `<div class="mini-ticket"><b>GRATTA</b><div class="g">${["heart","seven","heart","star","heart","bar"].map(s => use("s-" + s)).join("")}</div></div>`,
-    plinko: `<svg class="mini-plinko" viewBox="0 0 120 100">${[1,2,3,4,5].map(r => Array.from({ length: r + 1 }, (_, j) => `<circle cx="${60 + (j - r / 2) * 18}" cy="${r * 15}" r="3" fill="#FFFFFF"/>`).join("")).join("")}<circle cx="69" cy="22" r="6" fill="#50AE3A" stroke="#FFF" stroke-width="2"/>${[0,1,2,3,4,5].map(k => `<rect x="${8 + k * 18}" y="86" width="15" height="12" rx="3" fill="${[0,5].includes(k) ? "#50AE3A" : k === 1 || k === 4 ? "#3A903D" : "#828282"}"/>`).join("")}</svg>`,
+    rigori: `<img class="cover3d" src="assets/3d/covers/rigori.webp" alt="">`,
+    hilo: `<img class="cover3d" src="assets/3d/covers/hilo.webp" alt="">`,
+    gratta: `<img class="cover3d" src="assets/3d/covers/gratta.webp" alt="">`,
+    plinko: `<img class="cover3d" src="assets/3d/covers/plinko.webp" alt="">`,
   };
   on("lobby", () => {
     const g = $("games"); if (!g) return;

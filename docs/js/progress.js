@@ -339,11 +339,11 @@
   });
 
   /* ---------------- grafica ---------------- */
-  const MIS_ICON = `<svg viewBox="0 0 48 48"><rect x="9" y="6" width="30" height="38" rx="4" fill="#FFFFFF"/><rect x="17" y="3" width="14" height="7" rx="2" fill="#989898"/><path d="M15 19l3 3 6-6M15 29l3 3 6-6" stroke="#50AE3A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="27" y="18" width="8" height="3" rx="1.5" fill="#989898"/><rect x="27" y="28" width="8" height="3" rx="1.5" fill="#989898"/><path d="M24 36l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="#50AE3A"/></svg>`;
-  const WHEEL_ICON = `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#FFFFFF"/>${[0,1,2,3,4,5,6,7].map(k => { const a0 = k * Math.PI / 4, a1 = a0 + Math.PI / 4; return `<path d="M24 24L${24 + 18 * Math.cos(a0)} ${24 + 18 * Math.sin(a0)}A18 18 0 0 1 ${24 + 18 * Math.cos(a1)} ${24 + 18 * Math.sin(a1)}z" fill="${k % 2 ? "#1A1A1A" : "#50AE3A"}"/>`; }).join("")}<circle cx="24" cy="24" r="5" fill="#989898"/><path d="M24 1l4 7h-8z" fill="#FFFFFF" stroke="#1A1A1A"/></svg>`;
-  const MAP_ICON = `<svg viewBox="0 0 48 48"><path d="M4 10l12-5 16 5 12-5v33l-12 5-16-5-12 5z" fill="#FFFFFF"/><path d="M16 5v33M32 10v33" stroke="#989898" stroke-width="2"/><path d="M10 34c6-2 6-10 14-12s8-8 14-10" stroke="#50AE3A" stroke-width="3" fill="none" stroke-dasharray="4 3" stroke-linecap="round"/><circle cx="38" cy="12" r="4" fill="#C8102E"/></svg>`;
-  const WARDROBE_ICON = `<svg viewBox="0 0 48 48"><path d="M24 8a4 4 0 114 4c-2 0-4 1-4 3l18 12c3 2 1 6-2 6H8c-3 0-5-4-2-6l18-12" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 30l-2 12h28l-2-12" fill="#50AE3A"/></svg>`;
-  const CHEST_SVG = `<svg viewBox="0 0 80 64"><rect x="8" y="26" width="64" height="34" rx="4" fill="#3A903D"/><path d="M8 28c0-14 10-22 32-22s32 8 32 22z" fill="#50AE3A"/><rect x="8" y="24" width="64" height="6" fill="#989898"/><rect x="34" y="20" width="12" height="16" rx="2" fill="#FFFFFF"/><circle cx="40" cy="29" r="2.5" fill="#1A1A1A"/><rect x="18" y="26" width="5" height="34" fill="#989898" opacity=".7"/><rect x="57" y="26" width="5" height="34" fill="#989898" opacity=".7"/></svg>`;
+  const MIS_ICON = `<img class="hi3d" src="assets/3d/icons/missioni.webp" alt="">`;
+  const WHEEL_ICON = `<img class="hi3d" src="assets/3d/icons/ruota.webp" alt="">`;
+  const MAP_ICON = `<img class="hi3d" src="assets/3d/icons/viaggio.webp" alt="">`;
+  const WARDROBE_ICON = `<img class="hi3d" src="assets/3d/icons/armadio.webp" alt="">`;
+  const CHEST_SVG = `<img class="hi3d" src="assets/3d/icons/chest.webp" alt="">`;
   const CHEST_OPEN_SVG = `<svg viewBox="0 0 120 110" class="chest-open"><circle cx="60" cy="50" r="46" fill="#50AE3A" opacity=".35"/><path d="M20 44l20-34h40l20 34z" fill="#50AE3A"/><rect x="20" y="58" width="80" height="44" rx="5" fill="#3A903D"/><ellipse cx="60" cy="58" rx="40" ry="8" fill="#1A1A1A"/>${[0,1,2,3,4].map(k => `<circle cx="${36 + k * 12}" cy="${52 - (k % 2) * 6}" r="9" fill="#50AE3A" stroke="#FFFFFF" stroke-width="2"/>`).join("")}<rect x="20" y="62" width="80" height="6" fill="#989898"/></svg>`;
 
   const ACC = {
@@ -425,6 +425,8 @@
         background: radial-gradient(circle at 20% 50%, rgba(80,174,58,.35), transparent 60%), linear-gradient(180deg, #1A1A1A, #000); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
       .chest-box.ready .chest-art { animation: wiggle 1.6s ease-in-out infinite; }
       .chest-art svg { width: 72px; height: 58px; display: block; }
+      .chest-art img { width: 84px; height: 84px; display: block; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(0,0,0,.5)); }
+      .hb .hi img { width: 46px; height: 46px; display: block; margin: -4px auto 0; object-fit: contain; filter: drop-shadow(0 4px 5px rgba(0,0,0,.5)); }
       .cinfo { flex: 1; } .cinfo b { display: block; font-family: var(--f-display); font-style: italic; font-size: 22px; font-weight: 900; } .cinfo span { font-size: 12.5px; color: #989898; }
       .chest-box .btn3d { height: 44px; padding: 0 16px; font-size: 20px; }
       .mis-note { font-size: 12.5px; color: var(--dim); margin-top: 14px; line-height: 1.45; }

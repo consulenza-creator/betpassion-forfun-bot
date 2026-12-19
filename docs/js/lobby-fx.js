@@ -205,9 +205,9 @@
       #bonusBox .fx-count b { font-family: var(--f-display); font-weight: 800; font-size: 17px; color: #FFFFFF; font-variant-numeric: tabular-nums; letter-spacing: .3px; }
       #hub .hb .badge { animation: fxBadge 1.6s ease-in-out infinite; }
       @keyframes fxBadge { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.25); } 30% { transform: scale(1); } }
-      #hub .hb .hi svg { animation: fxFloat 3.2s ease-in-out infinite; }
-      #hub .hb:nth-child(2) .hi svg { animation-delay: .4s; } #hub .hb:nth-child(3) .hi svg { animation-delay: .8s; } #hub .hb:nth-child(4) .hi svg { animation-delay: 1.2s; }
-      #hub .hb:has(.badge)[data-s="ruota"] .hi svg { animation: fxRot 6s linear infinite; }
+      #hub .hb .hi svg, #hub .hb .hi img { animation: fxFloat 3.2s ease-in-out infinite; }
+      #hub .hb:nth-child(2) .hi > * { animation-delay: .4s; } #hub .hb:nth-child(3) .hi > * { animation-delay: .8s; } #hub .hb:nth-child(4) .hi > * { animation-delay: 1.2s; }
+      #hub .hb:has(.badge)[data-s="ruota"] .hi > * { animation: fxWiggle 2.4s ease-in-out infinite; }
       @keyframes fxFloat { 50% { transform: translateY(-4px); } }
       @keyframes fxRot { to { transform: rotate(360deg); } }
       /* vetrina */
@@ -219,8 +219,8 @@
       .fx-slide .art .hx-gems { transform: scale(.72); } .fx-slide .art .hx-derby { grid-template-columns: repeat(3, 26px); } .fx-slide .art .hx-derby img { width: 26px; height: 26px; }
       .fx-slide .art .big-head { width: 48px !important; height: 48px !important; }
       .fx-art-wheel, .fx-art-mis { background: radial-gradient(circle, #50AE3A, #1A1A1A 75%); }
-      .fx-art-wheel svg, .fx-art-mis svg { width: 70px; height: 70px; }
-      .fx-art-wheel .fx-spin { display: block; animation: fxRot 5s linear infinite; }
+      .fx-art-wheel svg, .fx-art-mis svg, .fx-art-wheel img, .fx-art-mis img { width: 84px; height: 84px; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(0,0,0,.5)); }
+      .fx-art-wheel .fx-spin { display: block; animation: fxWiggle 2.4s ease-in-out infinite; }
       .fx-txt { padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
       .fx-kick { align-self: flex-start; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; padding: 2px 7px; border-radius: 6px; background: #C8102E; color: #FFFFFF; }
       .fx-txt b { font-family: var(--f-display); font-style: italic; font-weight: 900; font-size: 22px; line-height: 1.05; margin-top: 3px; }
@@ -237,6 +237,8 @@
       @keyframes fxLand { 0% { transform: translateY(-30%); } 100% { transform: none; } }
       #games .mini-cab .win span { overflow: hidden; }
       #games .a-roulette canvas { animation: fxRot 14s linear infinite; }
+      #games .art .cover3d { animation: fxFloat 3.4s ease-in-out infinite; }
+      #games .game:nth-child(2n) .art .cover3d { animation-delay: .9s; }
       #games .a-bj .mini-cards { animation: fxFloat 3s ease-in-out infinite; }
       #games .a-shop .coin-pile svg { animation: fxFloat 2.6s ease-in-out infinite; }
       #games .a-shop .coin-pile svg:nth-child(2) { animation-delay: .5s; } #games .a-shop .coin-pile svg:nth-child(3) { animation-delay: 1s; }
