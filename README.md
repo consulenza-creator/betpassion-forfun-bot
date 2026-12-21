@@ -43,5 +43,6 @@ python bot.py
 - `js/slotsx-engine.js` e `js/slotsx.js`: slot a griglia con cascate — Tasselli di Ippo (a tasselli, 1.024 modi), Gemme di Ippo (8+ uguali ovunque), Ippo Derby (gruppi di 5+).
 - `assets/`: logo, pose di Ippo, simboli delle slot.
 - `assets/3d/`: grafica 3D generata con ElevenLabs (simboli, copertine, icone, fiches, accessori di Ippo, sfondi). `js/art3d.js` applica fiches, sfondi e misure degli accessori.
+- Roulette nascosta dalla lobby: in `index.html` c'è `window.ROULETTE_ON = false`. Rimettendolo a `true` tornano la carta in lobby e le missioni della roulette.
 
 I parametri principali (premi, prezzi, livelli, probabilità) sono in cima a ogni file. Tutti i giochi restituiscono in media circa il 90% delle monete puntate.
