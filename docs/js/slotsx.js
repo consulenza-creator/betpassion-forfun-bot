@@ -31,16 +31,7 @@
 
   /* ---------------- simboli ---------------- */
   const gem = (body, fill, edge) => `<svg viewBox="0 0 64 64">${body.replace(/\{F\}/g, fill).replace(/\{E\}/g, edge)}</svg>`;
-  const GEMS = {
-    heart: gem(`<path d="M32 56C12 42 5 31 5 20 5 11 12 5 20 5c6 0 10 4 12 8 2-4 6-8 12-8 8 0 15 6 15 15 0 11-7 22-27 36z" fill="{F}" stroke="{E}" stroke-width="2"/><path d="M32 13l-8 12 8 26 8-26z" fill="#FFFFFF" opacity=".25"/><path d="M14 14c4-4 9-3 11 1" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`, "#50AE3A", "#3A903D"),
-    ruby: gem(`<path d="M20 6h24l14 14v24L44 58H20L6 44V20z" fill="{F}" stroke="{E}" stroke-width="2"/><path d="M24 16h16l8 8v16l-8 8H24l-8-8V24z" fill="#FFFFFF" opacity=".18"/><path d="M20 6l4 10M44 6l-4 10M58 20l-10 4M58 44l-10-4M44 58l-4-10M20 58l4-10M6 44l10-4M6 20l10 4" stroke="{E}" stroke-width="1.5"/><path d="M14 18l6-6" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>`, "#C8102E", "#7a0a1c"),
-    emerald: gem(`<path d="M18 8h28l8 8v32l-8 8H18l-8-8V16z" fill="{F}" stroke="{E}" stroke-width="2"/><rect x="20" y="18" width="24" height="28" rx="3" fill="#FFFFFF" opacity=".2"/><path d="M18 8l2 10M46 8l-2 10M18 56l2-10M46 56l-2-10" stroke="{E}" stroke-width="1.5"/><path d="M16 14l4-4" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>`, "#3A903D", "#1d5a20"),
-    diamond: gem(`<path d="M16 8h32l12 14-28 36L4 22z" fill="{F}" stroke="{E}" stroke-width="2"/><path d="M4 22h56M16 8l8 14 8-14 8 14 8-14M24 22l8 36 8-36" stroke="{E}" stroke-width="1.5" fill="none"/><path d="M12 18l6-6" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>`, "#FFFFFF", "#828282"),
-    onyx: gem(`<ellipse cx="32" cy="32" rx="25" ry="25" fill="{F}" stroke="{E}" stroke-width="2"/><ellipse cx="32" cy="32" rx="17" ry="17" fill="none" stroke="#828282" stroke-width="1.5"/><ellipse cx="24" cy="22" rx="8" ry="5" fill="#FFFFFF" opacity=".45" transform="rotate(-30 24 22)"/>`, "#1A1A1A", "#989898"),
-    moon: gem(`<path d="M32 6l24 14v24L32 58 8 44V20z" fill="{F}" stroke="{E}" stroke-width="2"/><path d="M32 6v52M8 20l48 24M56 20L8 44" stroke="{E}" stroke-width="1.2" opacity=".7"/><path d="M14 22l8-5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>`, "#989898", "#1A1A1A"),
-    drop: gem(`<path d="M32 4C22 20 12 30 12 40a20 20 0 0040 0c0-10-10-20-20-36z" fill="{F}" stroke="{E}" stroke-width="2"/><path d="M22 38c0-6 4-12 8-17" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`, "#50AE3A", "#FFFFFF"),
-    tri: gem(`<path d="M32 6l28 50H4z" fill="{F}" stroke="{E}" stroke-width="2"/><path d="M32 6l-8 50M32 6l8 50M4 56l28-18 28 18" stroke="{E}" stroke-width="1.2" fill="none"/><path d="M28 16l-6 10" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>`, "#828282", "#FFFFFF"),
-  };
+  const GEMS = Object.fromEntries(["heart","ruby","emerald","diamond","onyx","moon","drop","tri"].map(k => [k, `<img src="assets/3d/gemme/${k}.webp" alt="">`]));
   function symHTML(id, sym) {
     if (id === "x_tasselli") {
       let inner;
@@ -48,7 +39,7 @@
       else if (["heart", "seven", "star", "bar", "cherry"].includes(sym)) inner = use("s-" + sym);
       else if (sym === "wild") inner = `<img src="assets/ippo-head.webp" alt=""><b class="lab">JOLLY</b>`;
       else if (sym === "bonus") inner = `<i class="bheart">${use("i-heart")}</i><b class="lab">BONUS</b>`;
-      else inner = `<b class="ltr l-${sym}">${sym.toUpperCase()}</b>`;
+      else inner = `<img class="ltr3d" src="assets/3d/letters/${sym}.webp" alt="${sym.toUpperCase()}">`;
       return `<div class="tile t-${sym}">${inner}</div>`;
     }
     if (id === "x_gemme") {

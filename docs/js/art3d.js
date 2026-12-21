@@ -1,0 +1,62 @@
+/* =========================================================
+   GRAFICA 3D: fiches, sfondi dei giochi, accessori di Ippo.
+   Solo aspetto: nessuna regola di gioco qui dentro.
+   Le immagini sono in assets/3d/.
+   ========================================================= */
+(() => {
+  const BG = n => `url("assets/3d/bg/${n}.webp")`;
+  on("init", () => {
+    const st = document.createElement("style");
+    st.id = "art3d";
+    st.textContent = `
+      /* fiches 3D */
+      body .chip { background: none; box-shadow: none; filter: drop-shadow(0 4px 3px rgba(0,0,0,.45)); }
+      body .chip.chip::before { content: ""; inset: -3px; border-radius: 0; background-size: contain; background-position: center; background-repeat: no-repeat; -webkit-mask: none; mask: none; }
+      body .chip::after { display: none; }
+      body .chip span { color: #FFFFFF; text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 0 4px rgba(0,0,0,.6); }
+      body .chip.c10 span { color: #1A1A1A; text-shadow: 0 1px 0 rgba(255,255,255,.8); }
+      body .chip.c10::before  { background-image: url("assets/3d/chips/c10.webp"); }
+      body .chip.c25::before  { background-image: url("assets/3d/chips/c25.webp"); }
+      body .chip.c50::before  { background-image: url("assets/3d/chips/c50.webp"); }
+      body .chip.c100::before { background-image: url("assets/3d/chips/c100.webp"); }
+      body .chip.c250::before { background-image: url("assets/3d/chips/c250.webp"); }
+      body .chip.active { box-shadow: none; filter: drop-shadow(0 0 10px rgba(80,174,58,.95)) drop-shadow(0 8px 4px rgba(0,0,0,.4)); }
+
+      /* sfondi delle slot */
+      body .c5.t-stadium .cab-inner { background: linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.5)), ${BG("stadium")} center 30% / cover; }
+      body .c5.t-natale .cab-inner { background: linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.45)), ${BG("natale")} center 40% / cover; }
+      body .c5.t-natale .cab-inner::before { display: none; }
+      body .c5.t-gladiatore .cab-inner { background: linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.45)), ${BG("roma")} center 40% / cover; }
+      body .gx-x_gemme .gx-box { background: linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.45)), ${BG("gemme")} center / cover; }
+      body .gx-x_tasselli .gx-box { background: linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.45)), ${BG("tasselli")} center 45% / cover; }
+      body .gx-x_derby .gx-box { background: linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.6)), ${BG("stadium")} center 30% / cover; }
+
+      /* tavoli */
+      body .table-wrap { background: ${BG("felt")} center / 100% 100%; padding: 22px 18px; box-shadow: 0 10px 26px rgba(0,0,0,.5); }
+      body .bj-table { background: ${BG("felt")} center / cover; }
+
+      /* rigori: stadio di notte */
+      body .pitch { background: linear-gradient(rgba(0,0,0,.05), rgba(0,0,0,.25)), ${BG("stadium")} center 32% / cover; }
+
+      /* viaggio: mappa illustrata */
+      body .map { background: ${BG("map")} center / cover; }
+      body .map .road { stroke: rgba(0,0,0,.55); }
+      body .tappa .lbl { width: auto; max-width: 140px; padding: 5px 9px; border-radius: 12px; background: rgba(0,0,0,.72); box-shadow: 0 4px 10px rgba(0,0,0,.35); backdrop-filter: blur(2px); }
+      body .tappa .lbl span { color: rgba(255,255,255,.85); }
+
+      /* gemme e lettere 3D */
+      .gem img { width: 92%; height: 92%; object-fit: contain; }
+      .hx-gems i img { width: 100%; height: 100%; object-fit: contain; }
+      .tile img.ltr3d { width: 70%; height: 70%; }
+
+      /* accessori di Ippo */
+      .acc img { width: 100%; height: auto; display: block; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+      body .acc-head.acc-cap { left: 45%; top: -7%; width: 36%; }
+      body .acc-head.acc-laurel { left: 44%; top: -7.5%; width: 40%; }
+      body .acc-eyes.acc-round { left: 46.5%; width: 24%; top: 6%; }
+      body .acc-neck.acc-scarf { left: 36%; top: 23%; width: 37%; }
+      .wprev img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    `;
+    document.head.appendChild(st);
+  });
+})();
