@@ -111,9 +111,9 @@
         title: c.name, sub: { x_tasselli: "Tasselli che spariscono, moltiplicatore fino a ×5", x_gemme: "8 gemme uguali ovunque e cascate", x_derby: "Gruppi di 5 attaccati, fino a ×10" }[id],
         cta: own ? "GIOCA" : `Sblocca: ${fmt(c.price)}`, go: () => own ? openSlotX(id) : go("hall") });
     });
-    if (S.lastWheel !== today()) out.unshift({ art: `<div class="art fx-art-wheel"><span class="fx-spin">${document.querySelector('#hub [data-s="ruota"] .hi')?.innerHTML || ""}</span></div>`,
+    if (S.lastWheel !== today()) out.unshift({ art: `<div class="art fx-art-wheel"><img class="tile3d" src="assets/3d/tiles/ruota.webp" alt=""></div>`,
       kick: "Gratis oggi", title: "Ruota di Ippo", sub: "Un giro gratis: monete, stelle o un accessorio", cta: "GIRA", go: () => go("ruota") });
-    out.push({ art: `<div class="art fx-art-mis">${document.querySelector('#hub [data-s="missioni"] .hi')?.innerHTML || ""}</div>`,
+    out.push({ art: `<div class="art fx-art-mis"><img class="tile3d" src="assets/3d/tiles/missioni.webp" alt=""></div>`,
       kick: "Missioni", title: "Apri il forziere", sub: "Completa 3 missioni oggi e vinci un premio a sorpresa", cta: "VEDI", go: () => go("missioni") });
     return out;
   }

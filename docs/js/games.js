@@ -18,10 +18,10 @@
 
   /* ---------------- tessere in lobby ---------------- */
   const ART = {
-    rigori: `<img class="cover3d" src="assets/3d/covers/rigori.webp" alt="">`,
-    hilo: `<img class="cover3d" src="assets/3d/covers/hilo.webp" alt="">`,
-    gratta: `<img class="cover3d" src="assets/3d/covers/gratta.webp" alt="">`,
-    plinko: `<img class="cover3d" src="assets/3d/covers/plinko.webp" alt="">`,
+    rigori: `<img class="tile3d" src="assets/3d/tiles/rigori.webp" alt="">`,
+    hilo: `<img class="tile3d" src="assets/3d/tiles/hilo.webp" alt="">`,
+    gratta: `<img class="tile3d" src="assets/3d/tiles/gratta.webp" alt="">`,
+    plinko: `<img class="tile3d" src="assets/3d/tiles/plinko.webp" alt="">`,
   };
   on("lobby", () => {
     const g = $("games"); if (!g) return;

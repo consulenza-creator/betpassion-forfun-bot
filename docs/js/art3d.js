@@ -93,6 +93,17 @@
       body .fx-slide .art img, body .fx-slide .art svg { max-width: 70px !important; max-height: 70px !important; }
       @media (max-height: 620px) { body #rigori .p5note, body #plinko .p5note { display: none; } }
       body .wheel-wrap2 { width: min(300px, calc(100vw - 48px), calc(100vh - 230px)); height: auto; aspect-ratio: 1; margin-top: 16px; }
+      /* ===== ICONE DEI GIOCHI CON SFONDO (stile app) ===== */
+      body #games .game .art { height: auto !important; aspect-ratio: 1 / .9; padding: 0; background: #111 !important; }
+      body #games .game .art::before { display: none; }
+      body #games .game .art img.tile3d, body .fx-slide .art img.tile3d { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; object-fit: cover; filter: none; }
+      body #games .game .art::after { pointer-events: none; }
+      body #games .game:not(.locked) .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.14), transparent 35%, transparent 70%, rgba(0,0,0,.35)); }
+      body #games .game.locked .art img.tile3d { filter: grayscale(.55) brightness(.62); }
+      body #games .game.wide .art { aspect-ratio: auto; min-height: 112px; }
+      body #games .game.wide[data-g="shop"] .art { aspect-ratio: 1 / .9; min-height: 0; }
+      body #games .game { box-shadow: 0 6px 14px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.08); }
+      body .fx-slide .art.fx-art-wheel, body .fx-slide .art.fx-art-mis { background: #111; }
       /* ===== CALMO: niente rimbalzi continui ===== */
       body .screen.active { animation: fadein .2s ease-out; }
       body .fx-in { animation: fadein .3s ease-out both !important; }
