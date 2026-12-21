@@ -275,13 +275,15 @@
   let wrTab = "head";
   function ippoDressed(cls = "") {
     const eq = (S && S.wr.eq) || {};
-    return `<div class="ippo-dress ${cls}"><img src="assets/ippo-p1.webp" alt="Ippo">${["neck", "eyes", "head"].map(sl => eq[sl] ? `<div class="acc acc-${sl} acc-${eq[sl]}">${ACC[eq[sl]]}</div>` : "").join("")}</div>`;
+    const look = eq.head || eq.eyes || eq.neck || "base";
+    return `<div class="ippo-dress ${cls}"><img src="assets/3d/look/${look}.webp" alt="Ippo"></div>`;
   }
   window.ippoDressed = ippoDressed;
   function renderArmadio() {
     const tabs = { head: "Testa", eyes: "Occhi", neck: "Collo" };
     const items = Object.entries(ITEMS).filter(([, it]) => it.slot === wrTab);
     $("wrBox").innerHTML = `<div class="wr-stage">${ippoDressed("big")}</div>
+      <p class="wr-hint">Ippo indossa un accessorio alla volta: scegli il look che preferisci.</p>
       <div class="wr-tabs">${Object.entries(tabs).map(([k, v]) => `<button class="${k === wrTab ? "on" : ""}" data-t="${k}">${v}</button>`).join("")}</div>
       <div class="wr-grid">${items.map(([k, it]) => {
         const own = S.wr.own.includes(k), on = S.wr.eq[it.slot] === k;
@@ -290,12 +292,12 @@
         return `<div class="witem ${on ? "on" : ""} ${own ? "" : "locked"}"><div class="wprev">${ACC[k]}</div><div class="wname">${it.name}</div>${act}</div>`;
       }).join("")}</div>`;
     $("wrBox").querySelectorAll("[data-t]").forEach(b => b.onclick = () => { wrTab = b.dataset.t; tap(); renderArmadio(); });
-    $("wrBox").querySelectorAll("[data-on]").forEach(b => b.onclick = () => { const k = b.dataset.on; S.wr.eq[ITEMS[k].slot] = k; save(); sfx("unlock"); renderArmadio(); });
+    $("wrBox").querySelectorAll("[data-on]").forEach(b => b.onclick = () => { const k = b.dataset.on; S.wr.eq = { [ITEMS[k].slot]: k }; save(); sfx("unlock"); renderArmadio(); });
     $("wrBox").querySelectorAll("[data-off]").forEach(b => b.onclick = () => { const k = b.dataset.off; delete S.wr.eq[ITEMS[k].slot]; save(); tap(); renderArmadio(); });
     $("wrBox").querySelectorAll("[data-buy]").forEach(b => b.onclick = () => {
       const k = b.dataset.buy, it = ITEMS[k];
       if (available() < it.price) { toast(`Ti mancano ${fmt(it.price - available())} monete`); haptic("error"); return; }
-      S.wr.own.push(k); S.wr.eq[it.slot] = k; addCoins(-it.price); sfx("unlock"); toast(`${it.name}: indossato!`); renderArmadio();
+      S.wr.own.push(k); S.wr.eq = { [it.slot]: k }; addCoins(-it.price); sfx("unlock"); toast(`${it.name}: indossato!`); renderArmadio();
     });
   }
 

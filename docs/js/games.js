@@ -52,7 +52,7 @@
     }
   }
   function rigoriReset() {
-    $("keeper").style.transform = ""; $("rgBall").style.transform = ""; $("rgBall").classList.remove("saved");
+    $("keeper").style.transform = ""; $("keeperImg").src = "assets/3d/keeper/ready.webp"; $("rgBall").style.transform = ""; $("rgBall").classList.remove("saved");
     $("goalNet").classList.remove("shake"); $("rgFlash").className = "rg-flash";
   }
   function rigoriStart() {
@@ -69,7 +69,8 @@
     sfx("kick");
     requestAnimationFrame(() => {
       $("rgBall").style.transform = `translate(${zx}px, ${zy - 40}px) scale(.55)`;
-      $("keeper").style.transform = [`translateX(-92px) rotate(-38deg)`, `translateY(-${row === 0 ? 34 : 10}px)`, `translateX(92px) rotate(38deg)`][dive];
+      $("keeperImg").src = `assets/3d/keeper/${["dive_left", "ready", "dive_right"][dive]}.webp`;
+      $("keeper").style.transform = [`translate(-88px, -${row === 0 ? 30 : 6}px)`, `translateY(-${row === 0 ? 34 : 10}px)`, `translate(88px, -${row === 0 ? 30 : 6}px)`][dive];
     });
     setTimeout(() => {
       const saved = dive === col;
@@ -294,7 +295,7 @@
         <div class="pitch">
           <div class="goal" id="goal">
             <div class="net" id="goalNet"></div>
-            <div class="keeper" id="keeper"><img src="assets/ippo-head.webp" alt="Ippo portiere"><div class="kbody">1</div><i class="glove l"></i><i class="glove r"></i></div>
+            <div class="keeper" id="keeper"><img id="keeperImg" src="assets/3d/keeper/ready.webp" alt="Ippo portiere"></div>
             <div class="zones">${[0,1,2,3,4,5].map(z => `<button class="zone" data-z="${z}" aria-label="Tira qui"></button>`).join("")}</div>
           </div>
           <div class="spot"></div>
@@ -366,8 +367,8 @@
       .goal { position: absolute; left: 50%; top: 26px; width: 300px; height: 150px; transform: translateX(-50%); border: 6px solid #FFF; border-bottom: none; border-radius: 4px 4px 0 0; box-shadow: 0 6px 0 rgba(0,0,0,.2); }
       .net { position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgba(255,255,255,.3) 0 2px, transparent 2px 12px), repeating-linear-gradient(-45deg, rgba(255,255,255,.3) 0 2px, transparent 2px 12px), rgba(0,0,0,.25); }
       .net.shake { animation: netshake .5s; } @keyframes netshake { 30% { transform: scale(1.04, .97); } 60% { transform: scale(.98, 1.02); } }
-      .keeper { position: absolute; left: 50%; bottom: 0; width: 90px; margin-left: -45px; transition: transform .38s cubic-bezier(.2,.8,.3,1); transform-origin: 50% 90%; z-index: 2; }
-      .keeper img { width: 72px; display: block; margin: 0 auto -10px; position: relative; z-index: 2; }
+      .keeper { position: absolute; left: 50%; bottom: -4px; width: 150px; height: 122px; margin-left: -75px; display: flex; align-items: flex-end; justify-content: center; transition: transform .38s cubic-bezier(.2,.8,.3,1); transform-origin: 50% 90%; z-index: 2; }
+      .keeper img { height: 118px; width: auto; display: block; filter: drop-shadow(0 6px 6px rgba(0,0,0,.45)); }
       .keeper .kbody { width: 70px; height: 56px; margin: 0 auto; border-radius: 22px 22px 8px 8px; background: var(--green-gloss); color: #FFF; font-family: var(--f-display); font-weight: 900; font-size: 26px; text-align: center; line-height: 60px; }
       .keeper .glove { position: absolute; top: 58px; width: 22px; height: 22px; border-radius: 50%; background: #FFF; border: 2px solid #828282; }
       .keeper .glove.l { left: -4px; } .keeper .glove.r { right: -4px; }

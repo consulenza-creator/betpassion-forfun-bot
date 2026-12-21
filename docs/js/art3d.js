@@ -55,6 +55,9 @@
       body .acc-head.acc-laurel { left: 44%; top: -7.5%; width: 40%; }
       body .acc-eyes.acc-round { left: 46.5%; width: 24%; top: 6%; }
       body .acc-neck.acc-scarf { left: 36%; top: 23%; width: 37%; }
+      body .ippo-dress.in-hero { height: 206px; }
+      body .ippo-dress.big { height: 296px; }
+      .wr-hint { text-align: center; font-size: 12.5px; color: var(--dim); margin: 6px 0 2px; }
       .wprev img { max-width: 100%; max-height: 100%; object-fit: contain; }
     `;
     document.head.appendChild(st);
