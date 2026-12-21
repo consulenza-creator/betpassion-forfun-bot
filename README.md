@@ -39,7 +39,7 @@ python bot.py
 - `index.html`: lobby, slot (classica e 5 rulli: Ippo Stadium, Natale con Ippo, Ippo Gladiatore), roulette, blackjack, negozio.
 - `js/audio.js`: musiche ed effetti generati nel browser (nessun file audio). Tasto 🔊 in alto: tutto / solo effetti / spento.
 - `js/progress.js`: livelli e XP, missioni del giorno con forziere, Ruota di Ippo, Viaggio di Ippo (mappa a tappe), Armadio (accessori).
-- `js/games.js`: Rigori di Ippo, Più o meno, Gratta di Ippo, Plinko.
+- `js/games.js`: Rigori di Ippo, Alta o bassa, Gratta di Ippo (griglia 3×3, una casella alla volta), Plinko.
 - `js/slotsx-engine.js` e `js/slotsx.js`: slot a griglia con cascate — Tasselli di Ippo (a tasselli, 1.024 modi), Gemme di Ippo (8+ uguali ovunque), Ippo Derby (gruppi di 5+).
 - `assets/`: logo, pose di Ippo, simboli delle slot.
 - `assets/3d/`: grafica 3D generata con ElevenLabs (simboli, copertine, icone, fiches, accessori di Ippo, sfondi). `js/art3d.js` applica fiches, sfondi e misure degli accessori.
