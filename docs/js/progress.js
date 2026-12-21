@@ -251,6 +251,7 @@
   }
 
   /* ---------------- viaggio di Ippo ---------------- */
+  let pawnAt = null;   // tappa dove la pedina si trovava all'ultimo disegno
   function renderViaggio() {
     const H = 120, W = Math.min(360, ($("mapBox").clientWidth || 360)), n = TAPPE.length, last = Math.max(...S.map);
     const amp = Math.min(110, W / 2 - 60);
@@ -264,11 +265,10 @@
         <div class="dot">${claimed ? "✓" : next ? "!" : t.need + "★"}</div>
         <div class="lbl ${p.x > W / 2 ? "l" : "r"}"><b>${t.city}</b><span>${rw}${t.reward.item && t.reward.coins ? " + " + fmt(t.reward.coins) : ""}</span>
         ${next ? `<button class="btn3d tclaim" data-i="${i}">RITIRA</button>` : ""}</div>
-        ${i === last ? `<img class="marker" src="assets/ippo-head.webp" alt="Ippo">` : ""}
       </div>`;
     });
     $("mapBox").innerHTML = `<div class="map-head"><span>Le tue stelle</span><b>★ ${S.stars}</b></div>
-      <div class="map" style="height:${n * H + 40}px"><svg width="${W}" height="${n * H + 40}"><path d="${path}" class="road"/><path d="${path}" class="road-dash"/></svg>${nodes}</div>
+      <div class="map" style="height:${n * H + 40}px"><svg width="${W}" height="${n * H + 40}"><path d="${path}" class="road"/><path d="${path}" class="road-dash"/></svg>${nodes}<img class="pawn" id="mapPawn" src="assets/3d/pawn.webp" alt="Ippo"></div>
       <p class="mis-note">Le stelle si guadagnano con le missioni del giorno e con la Ruota di Ippo. Ogni città raggiunta ti regala monete, accessori o una slot nuova.</p>`;
     $("mapBox").querySelectorAll(".tclaim").forEach(b => b.onclick = () => {
       const i = +b.dataset.i, t = TAPPE[i]; if (S.map.includes(i)) return;
@@ -280,7 +280,21 @@
       showReward(`Benvenuto a ${t.city}!`, txt.join("<br>"), null, "unlock");
       renderViaggio(); renderHub();
     });
-    setTimeout(() => { const m = document.querySelector(".tappa .marker"); if (m) m.scrollIntoView({ block: "center" }); }, 50);
+    // pedina di Ippo: ferma sulla tappa; quando arriva una città nuova cammina fin lì
+    const pawn = $("mapPawn"), from = pawnAt != null && pawnAt !== last ? pos(pawnAt) : null, to = pos(last);
+    const place = (x, y, lift) => { pawn.style.left = x + "px"; pawn.style.top = (y - 16 - lift) + "px"; };
+    if (from) {
+      place(from.x, from.y, 0);
+      const t0 = performance.now(), T = 1100;
+      const step = now => {
+        const k = Math.min(1, (now - t0) / T), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        place(from.x + (to.x - from.x) * e, from.y + (to.y - from.y) * e, Math.abs(Math.sin(k * Math.PI * 5)) * 5 * (1 - k));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    } else place(to.x, to.y, 0);
+    pawnAt = last;
+    setTimeout(() => { if (pawn) pawn.scrollIntoView({ block: "center" }); }, 50);
   }
 
   /* ---------------- armadio ---------------- */
@@ -458,7 +472,7 @@
       .tappa .lbl span { font-size: 11px; color: #989898; }
       .tappa.lock .lbl b { color: #989898; }
       .tclaim { margin-top: 4px; height: 30px; padding: 0 10px; font-size: 15px; }
-      .tappa .marker { position: absolute; left: 50%; bottom: 30px; width: 58px; height: 58px; transform: translateX(-50%); filter: drop-shadow(0 4px 4px rgba(0,0,0,.6)); animation: jump 1s ease-in-out infinite; }
+      .map .pawn { position: absolute; height: 66px; width: auto; transform: translate(-50%, -100%); z-index: 6; pointer-events: none; filter: drop-shadow(0 5px 4px rgba(0,0,0,.55)); }
       .wr-stage { display: flex; justify-content: center; align-items: flex-end; height: 340px; padding-top: 60px; border-radius: 22px;
         background: radial-gradient(circle at 50% 60%, rgba(80,174,58,.45), transparent 60%), linear-gradient(180deg, #1A1A1A, #000); overflow: hidden; }
       .wr-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0; }
