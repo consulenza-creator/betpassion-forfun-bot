@@ -68,7 +68,7 @@
     if (S.lastWheel !== today()) out.push("La ruota è carica: gira!");
     const locked = Object.keys(window.SLOTSX || {}).filter(k => !S.owned[k]);
     if (locked.length) out.push(`Nuova slot: ${SLOTSX[locked[rnd(locked.length)]].name}!`);
-    out.push("Ciao! Si gioca?", "Che gioco scegli?", "Oggi mi sento fortunato!", `Sei al livello ${S.level || 1}!`, "Prova la roulette!", "Una partita veloce?");
+    out.push("Ciao! Si gioca?", "Che gioco scegli?", "Oggi mi sento fortunato!", `Sei al livello ${S.level || 1}!`, ...(window.ROULETTE_ON ? ["Prova la roulette!"] : []), "Una partita veloce?");
     return out;
   }
   function sayNext(force) {

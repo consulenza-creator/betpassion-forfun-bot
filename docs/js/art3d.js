@@ -58,6 +58,105 @@
       body .ippo-dress.in-hero { height: 206px; }
       body .ippo-dress.big { height: 296px; }
       .wr-hint { text-align: center; font-size: 12.5px; color: var(--dim); margin: 6px 0 2px; }
+      /* ===== GIOCHI A DUE FASI: puntata, poi solo il gioco ===== */
+      body #rigori .pitch { height: 128px; transition: height .35s ease; }
+      body #rigori.live .pitch { height: clamp(220px, calc(100vh - 275px), 400px); }
+      body #rigori .goal { width: 84%; height: 52%; top: 8%; border-width: 5px; }
+      body #rigori .keeper { left: 0; width: 100%; margin-left: 0; height: 86%; bottom: -2px; }
+      body #rigori .keeper img { height: 100%; width: auto; }
+      body #rigori .spot { bottom: 15%; }
+      body #rigori .rg-ball { width: 13%; max-width: 50px; margin-left: -6.5%; bottom: 12%; }
+      body #rigori:not(.live) .zones { pointer-events: none; }
+      body #rigori .rg-dots { margin-top: 6px; }
+      body #rigori .p5note { font-size: 11.5px; margin-top: 8px; }
+      body #rigori #rgCash { margin-top: 6px; }
+      body #hilo:not(.live) .hl-hist { display: none; }
+      body #hilo .hl-table { padding: 10px 12px; }
+      body #hilo .hl-card { margin: 6px 0; }
+      body #hilo .hl-card .pc { height: 106px; width: auto; aspect-ratio: 5 / 7; }
+      body #hilo.live .hl-card .pc { height: clamp(96px, calc(100vh - 395px), 168px); }
+      body #hilo .hl-card .pc .pip { font-size: 46px; } body #hilo.live .hl-card .pc .pip { font-size: 60px; }
+      body #hilo .hl-card .pc .corner { font-size: 24px; } body #hilo .hl-card .pc .corner i { font-size: 17px; }
+      body #hilo .hl-hist { min-height: 42px; } body #hilo .hl-hist .pc { width: 30px; height: 42px; }
+      body #hilo .hl-pot { font-size: 12px; }
+      body #hilo .hl-btns { margin-top: 6px; } body #hilo .hl-btns button { height: 58px; }
+      body #hilo #hlCash { margin-top: 8px; }
+      body #gratta:not(.live) .t2area, body #gratta:not(.live) #grLive, body #gratta.live #grSetup { display: none; }
+      body #gratta.live .t2area { width: min(100%, clamp(170px, calc(100vh - 345px), 300px)); }
+      body #gratta .gr-btns { margin-top: 0; } body #gratta #grAll { margin-top: 8px; }
+      body #gratta .gr-btns .cta { margin-top: 8px; }
+      body .pl-board { padding: 5% 6.5% 4.5%; background: url("assets/3d/bg/plinko.webp") center / 100% 100% no-repeat; box-shadow: 0 10px 24px rgba(0,0,0,.5); border-radius: 24px; }
+      body #plCanvas { height: clamp(180px, calc(100vh - 340px), 380px); width: auto; max-width: 100%; }
+      body #plinko .p5note { font-size: 11.5px; margin-top: 8px; }
+      body #gratta .gr-btns .cta { font-size: 16px; }
+      body #bonusBox .bonus { overflow: hidden; } body #bonusBox .bonus .txt { min-width: 0; } body #bonusBox .bonus .txt strong { font-size: 17px; line-height: 1.05; }
+      body .fx-slide .art img, body .fx-slide .art svg { max-width: 70px !important; max-height: 70px !important; }
+      @media (max-height: 620px) { body #rigori .p5note, body #plinko .p5note { display: none; } }
+      body .wheel-wrap2 { width: min(300px, calc(100vw - 48px), calc(100vh - 230px)); height: auto; aspect-ratio: 1; margin-top: 16px; }
+      /* ===== CALMO: niente rimbalzi continui ===== */
+      body .screen.active { animation: fadein .2s ease-out; }
+      body .fx-in { animation: fadein .3s ease-out both !important; }
+      body .hero .ippo, body .ippo-dress.in-hero, body .ippo-dress.in-hero.hop, body .hero .ippo.hop { animation: none !important; }
+      body #hub .hb .hi svg, body #hub .hb .hi img, body #hub .hb .hi > *, body #hub .hb .badge { animation: none !important; }
+      body #games .art .cover3d, body #games .a-shop .coin-pile svg { animation: none !important; }
+      body .bonus .gift, body #bonusBox .bonus.fx-ready .gift { animation: none !important; }
+      body .hero .bubble.pop { animation: fadein .3s ease-out; }
+      body .fx-track { transition: transform .45s ease; }
+      body .fx-art-wheel .fx-spin { animation: none; }
+      /* ===== HOME COMPATTA ===== */
+      body #lobby .hero { min-height: 118px; padding: 12px 16px 12px; margin-top: 26px; }
+      body #lobby .hero .label { font-size: 12px; }
+      body #lobby .hero .big { font-size: 46px; }
+      body #lobby .hero .unit { font-size: 16px; }
+      body #lobby .hero .ippo { height: 146px; }
+      body #lobby .ippo-dress.in-hero { height: 158px; }
+      body #lobby .hero .bubble { right: 112px; top: -20px; font-size: 14px; }
+      body #lobby .lvbar { margin-top: 6px; }
+      body #bonusBox .bonus { margin-top: 10px; padding: 8px 10px 8px 12px; }
+      body #bonusBox .bonus .gift { width: 36px; height: 36px; }
+      body #bonusBox .bonus .txt { font-size: 12.5px; } body #bonusBox .bonus .txt strong { font-size: 19px; }
+      body #hub { margin-top: 10px; gap: 6px; }
+      body #hub .hb { padding: 7px 2px 6px; border-radius: 14px; }
+      body #hub .hb .hi img { width: 36px; height: 36px; margin-top: -2px; }
+      body #hub .hb b { font-size: 14px; } body #hub .hb small { font-size: 9.5px; }
+      body .fx-feat { margin-top: 10px; }
+      body .fx-slide { position: relative; grid-template-columns: 92px 1fr; min-height: 92px; height: 92px; }
+      body .fx-slide .art { min-height: 92px !important; height: 92px; }
+      body .fx-slide .art .slot3d, body .fx-art-wheel img, body .fx-art-mis img { width: 70px; height: 70px; max-height: 70px; }
+      body #bonusBox .bonus .go { flex: none; padding: 0 12px; font-size: 17px; }
+      body .fx-txt { padding: 9px 76px 9px 10px; gap: 1px; justify-content: center; }
+      body .fx-kick { font-size: 9.5px; padding: 1px 6px; }
+      body .fx-txt b { font-size: 18px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      body .fx-txt small { font-size: 11px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      body .fx-cta { position: absolute; right: 10px; bottom: 12px; margin: 0; font-size: 13px; padding: 6px 10px; white-space: nowrap; max-width: 70px; overflow: hidden; text-overflow: ellipsis; }
+      body .fx-dots { top: 8px; right: 12px; }
+      body #lobby .section-title { margin: 14px 0 8px; font-size: 21px; }
+      body #games { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      body #games .game { border-radius: 16px; }
+      body #games .game .art { height: 84px; }
+      body #games .game .art .cover3d { width: 84%; max-width: 80px; }
+      body #games .game .meta { padding: 6px 7px 8px; }
+      body #games .game .name { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      body #games .game .desc { display: none; }
+      body #games .game .play, body #games .game .price { margin-top: 6px; height: 28px; line-height: 28px; font-size: 14px; border-radius: 9px; gap: 4px; }
+      body #games .game .price svg { width: 13px; height: 13px; }
+      body #games .game.wide { grid-column: 1 / -1; display: flex; }
+      body #games .game.wide .art { flex: 0 0 42%; min-height: 104px; height: auto; }
+      body #games .game.wide .art .cover3d { max-width: 112px; }
+      body #games .game.wide .meta { padding: 10px 12px; }
+      body #games .game.wide .name { font-size: 24px; }
+      body #games .game.wide .desc { display: block; min-height: 0; font-size: 11.5px; }
+      body #games .game.wide .play, body #games .game.wide .btn-dark.play { height: 32px !important; line-height: 32px !important; font-size: 17px; }
+      body #games .game.wide[data-g="shop"] { grid-column: auto; display: block; }
+      body #games .game.wide[data-g="shop"] .art { min-height: 0; height: 84px; }
+      body #games .game.wide[data-g="shop"] .meta { padding: 6px 7px 8px; } body #games .game.wide[data-g="shop"] .name { font-size: 16px; }
+      body #games .game.wide[data-g="shop"] .desc { display: none; }
+      body #games .game.wide[data-g="shop"] .play { height: 28px !important; line-height: 28px !important; font-size: 14px; }
+      body #games .game.wide .desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      body #lobby .records { display: none; }
+      /* footer: stesso testo, meno spazio */
+      body footer { padding: 5px 12px calc(5px + env(safe-area-inset-bottom)); font-size: 9.5px; line-height: 1.3; }
+      body .app { padding-bottom: calc(52px + env(safe-area-inset-bottom)); }
       /* ===== COMPATTO: meno scroll nei giochi ===== */
       body .screen .result { margin-top: 6px; min-height: 28px; font-size: 20px; }
       body .screen .chips-wrap { margin-top: 8px; padding: 7px 8px 9px; }
@@ -80,9 +179,6 @@
       body .cab-inner { padding: 8px 10px 12px; }
       body .gx .gx-mults { margin: 0 0 4px; min-height: 26px; }
       /* rigori, plinko, alta o bassa, blackjack */
-      body .pitch { height: 280px; }
-      body .goal { top: 18px; }
-      body #plCanvas { height: 330px; width: auto; }
       body .hl-table { padding: 12px 14px; }
       body .bj-table { padding: 14px 14px 10px; }
       body .bj-table .arc { margin: 4px 0; }
@@ -94,7 +190,9 @@
       body .t2area { width: min(100%, 272px); margin: 0 auto; }
       body .t2legend { margin-top: 6px; font-size: 12px; gap: 2px 8px; }
       /* ruota di Ippo */
-      body .wheel-wrap2 { width: 300px; height: 300px; margin-top: 18px; }
+      body .wheel-hub { width: 88px; height: 88px; }
+      body .wheel-ippo { width: 60px; height: 60px; border-radius: 50%; overflow: hidden; object-fit: cover; object-position: 50% 30%; transform: translate(-50%,-50%);
+        background: radial-gradient(circle at 50% 35%, #7FD86A, #3A903D 70%); box-shadow: inset 0 0 0 3px #F7D46B, 0 2px 4px rgba(0,0,0,.45); padding: 4px 3px 0; box-sizing: border-box; }
       .wprev img { max-width: 100%; max-height: 100%; object-fit: contain; }
     `;
     document.head.appendChild(st);

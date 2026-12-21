@@ -39,10 +39,18 @@
 
   /* ---------------- Rigori di Ippo ---------------- */
   let rg = null;   // { stake, goals }
+  let rgT = null;
+  function rigoriPhase() {
+    const l = !!rg;
+    $("rgSetup").style.display = l ? "none" : "block";
+    $("rgLive").style.display = l ? "block" : "none";
+    $("rigori").classList.toggle("live", l);
+  }
   function rigoriRender() {
     const live = !!rg;
-    $("rgSetup").style.display = live ? "none" : "block";
-    $("rgLive").style.display = live ? "block" : "none";
+    clearTimeout(rgT);
+    if (!live && $("rigori").classList.contains("live")) { $("rgCash").disabled = true; $("rgInfo").textContent = ""; rgT = setTimeout(rigoriPhase, 1500); }
+    else rigoriPhase();
     const g = live ? rg.goals : 0;
     $("rgDots").innerHTML = RIG_MULT.map((m, i) => `<span class="${i < g ? "ok" : i === g && live ? "cur" : ""}">×${String(m).replace(".", ",")}</span>`).join("");
     if (live) {
@@ -70,7 +78,8 @@
     requestAnimationFrame(() => {
       $("rgBall").style.transform = `translate(${zx}px, ${zy - 40}px) scale(.55)`;
       $("keeperImg").src = `assets/3d/keeper/${["dive_left", "ready", "dive_right"][dive]}.webp`;
-      $("keeper").style.transform = [`translate(-88px, -${row === 0 ? 30 : 6}px)`, `translateY(-${row === 0 ? 34 : 10}px)`, `translate(88px, -${row === 0 ? 30 : 6}px)`][dive];
+      const kx = Math.round(goalEl.width * .29), ky = Math.round(goalEl.height * (row === 0 ? .2 : .04));
+      $("keeper").style.transform = [`translate(-${kx}px, -${ky}px)`, `translateY(-${ky + 4}px)`, `translate(${kx}px, -${ky}px)`][dive];
     });
     setTimeout(() => {
       const saved = dive === col;
@@ -108,6 +117,7 @@
   const fmtX = x => "×" + (Math.round(x * 100) / 100).toString().replace(".", ",");
   function hiloRender() {
     const live = !!hl;
+    $("hilo").classList.toggle("live", live);
     $("hlSetup").style.display = live ? "none" : "block";
     $("hlLive").style.display = live ? "block" : "none";
     if (!live) return;
@@ -145,7 +155,7 @@
       emit("round", { game: "hilo", stake: hl.stake, win: 0, streak: hl.streak });
       recordWin(0); hl = null; busy = false;
       $("hlUp").disabled = $("hlDn").disabled = $("hlCash").disabled = true;
-      setTimeout(() => { if (!hl) { $("hlSetup").style.display = "block"; $("hlLive").style.display = "none"; } }, 1100);
+      setTimeout(() => { if (!hl) { $("hlSetup").style.display = "block"; $("hlLive").style.display = "none"; $("hilo").classList.remove("live"); } }, 1400);
     }
   }
   function hiloCash() {
@@ -177,6 +187,7 @@
     $("grGrid").innerHTML = cells.map(s => `<div class="gcell"><div class="gsym">${grSym(s)}</div><canvas class="gcv" width="220" height="220"></canvas></div>`).join("");
     gt.open = Array(9).fill(false); paintCover();
     $("grAll").disabled = false; $("grBuy").disabled = true;
+    $("gratta").classList.add("live"); $("grAll").style.display = ""; $("grAfter").style.display = "none";
     setResult("grMsg", "Gratta le caselle una alla volta!", false);
   }
   function paintCell(c) {
@@ -233,6 +244,13 @@
     } else { setResult("grMsg", "Niente tris questa volta", false); ippoReact(false); }
     emit("round", { game: "gratta", stake: gt.stake, win });
     recordWin(win); busy = false; $("grBuy").disabled = false;
+    $("grAll").style.display = "none"; $("grAfter").style.display = "";
+  }
+  function grattaBack() {
+    if (gt && !gt.done) return;
+    gt = null; $("gratta").classList.remove("live");
+    $("grGrid").innerHTML = Array(9).fill(0).map(() => `<div class="gcell"><div class="gsym"></div><canvas class="gcv" width="220" height="220"></canvas></div>`).join(""); paintCover();
+    setResult("grMsg", "Scegli il prezzo e compra un biglietto", false);
   }
 
   /* ---------------- Plinko ---------------- */
@@ -244,21 +262,32 @@
     const cx = W / 2;
     for (let r = 1; r <= PL.rows; r++) for (let j = 0; j <= r; j++) {
       const px = cx + (j - r / 2) * PL.dx, py = PL.top + (r - 1) * PL.dy;
-      x.beginPath(); x.arc(px, py, 3.2, 0, Math.PI * 2); x.fillStyle = "#FFFFFF"; x.fill();
+      x.beginPath(); x.arc(px + .8, py + 1.4, 4, 0, Math.PI * 2); x.fillStyle = "rgba(0,0,0,.45)"; x.fill();
+      const pg = x.createRadialGradient(px - 1.3, py - 1.5, .4, px, py, 4.2);
+      pg.addColorStop(0, "#FFFBE0"); pg.addColorStop(.45, "#F7D46B"); pg.addColorStop(1, "#A8741A");
+      x.beginPath(); x.arc(px, py, 4, 0, Math.PI * 2); x.fillStyle = pg; x.fill();
     }
     const by = PL.top + PL.rows * PL.dy - 6;
     PLINKO.forEach((m, k) => {
-      const bx = cx + (k - 5) * PL.dx, hit = PL.hits[k] > 0;
-      x.fillStyle = m >= 3 ? "#50AE3A" : m >= 1.1 ? "#3A903D" : m >= .8 ? "#828282" : "#1A1A1A";
-      if (hit) x.fillStyle = "#FFFFFF";
-      x.beginPath(); x.roundRect ? x.roundRect(bx - 13.5, by, 27, 30, 6) : x.rect(bx - 13.5, by, 27, 30); x.fill();
-      x.fillStyle = hit ? "#1A1A1A" : "#FFFFFF"; x.font = `800 ${m >= 10 ? 12 : 11}px "Barlow Condensed", sans-serif`; x.textAlign = "center";
-      x.fillText(String(m).replace(".", ","), bx, by + 19);
+      const bx = cx + (k - 5) * PL.dx, hit = PL.hits[k] > 0, w = 26, h = 30, x0 = bx - w / 2;
+      const top = m >= 3 ? ["#9BE887", "#3A903D"] : m >= 1.1 ? ["#6CC456", "#2E7A2B"] : m >= .8 ? ["#C9C9C9", "#6E6E6E"] : ["#4A4A4A", "#111111"];
+      const g = x.createLinearGradient(0, by, 0, by + h);
+      g.addColorStop(0, hit ? "#FFFFFF" : top[0]); g.addColorStop(1, hit ? "#F7D46B" : top[1]);
+      x.save(); x.shadowColor = hit ? "rgba(247,212,107,.9)" : "rgba(0,0,0,.5)"; x.shadowBlur = hit ? 12 : 4; x.shadowOffsetY = hit ? 0 : 2;
+      x.beginPath(); x.roundRect ? x.roundRect(x0, by, w, h, 7) : x.rect(x0, by, w, h); x.fillStyle = g; x.fill(); x.restore();
+      x.beginPath(); x.roundRect ? x.roundRect(x0 + 2, by + 2, w - 4, h * .38, 5) : x.rect(x0 + 2, by + 2, w - 4, h * .38); x.fillStyle = "rgba(255,255,255,.28)"; x.fill();
+      x.lineWidth = 1.2; x.strokeStyle = "#F7D46B"; x.beginPath(); x.roundRect ? x.roundRect(x0, by, w, h, 7) : x.rect(x0, by, w, h); x.stroke();
+      x.font = `900 italic ${m >= 10 ? 12 : 11.5}px "Barlow Condensed", sans-serif`; x.textAlign = "center";
+      x.lineWidth = 2.4; x.strokeStyle = "rgba(0,0,0,.55)"; x.strokeText(String(m).replace(".", ","), bx, by + 19.5);
+      x.fillStyle = hit ? "#1A1A1A" : "#FFFFFF"; if (hit) x.strokeStyle = "rgba(255,255,255,.6)";
+      x.fillText(String(m).replace(".", ","), bx, by + 19.5);
     });
     PL.balls.forEach(b => {
-      x.beginPath(); x.arc(b.x, b.y, 7, 0, Math.PI * 2);
-      const g = x.createRadialGradient(b.x - 2, b.y - 2, 1, b.x, b.y, 7); g.addColorStop(0, "#FFFFFF"); g.addColorStop(.5, "#50AE3A"); g.addColorStop(1, "#3A903D");
-      x.fillStyle = g; x.fill();
+      x.beginPath(); x.ellipse(b.x + 1.5, b.y + 6.5, 6, 2.2, 0, 0, Math.PI * 2); x.fillStyle = "rgba(0,0,0,.35)"; x.fill();
+      const g = x.createRadialGradient(b.x - 2.5, b.y - 2.8, .8, b.x, b.y, 7.5);
+      g.addColorStop(0, "#FFFFFF"); g.addColorStop(.35, "#9BE887"); g.addColorStop(.75, "#50AE3A"); g.addColorStop(1, "#1F5E22");
+      x.beginPath(); x.arc(b.x, b.y, 7.5, 0, Math.PI * 2); x.fillStyle = g; x.fill();
+      x.lineWidth = 1; x.strokeStyle = "rgba(247,212,107,.9)"; x.stroke();
     });
   }
   function plinkoLoop(now) {
@@ -347,9 +376,11 @@
           <div class="t2area"><div class="ggrid" id="grGrid"></div></div>
           <div class="t2legend">${GRATTA.map(([m, , s]) => `<span>${grSym(s)}${grSym(s)}${grSym(s)} <b>×${m}</b></span>`).join("")}</div>
         </div>
-        <div class="result" id="grMsg">Compra un biglietto e gratta</div>
-        <div class="chips-wrap"><div class="lbl">Prezzo del biglietto</div><div class="chips" data-game="gratta"></div></div>
-        <div class="gr-btns"><button class="btn3d cta" id="grBuy">COMPRA BIGLIETTO</button><button class="btn-dark cta" id="grAll" disabled>SCOPRI TUTTO</button></div>
+        <div class="result" id="grMsg">Scegli il prezzo e compra un biglietto</div>
+        <div id="grSetup"><div class="chips-wrap"><div class="lbl">Prezzo del biglietto</div><div class="chips" data-game="gratta"></div></div>
+          <button class="btn3d cta" id="grBuy">COMPRA BIGLIETTO</button></div>
+        <div id="grLive"><button class="btn-dark cta" id="grAll" disabled>SCOPRI TUTTO</button>
+          <div class="gr-btns" id="grAfter" style="display:none"><button class="btn3d cta" id="grAgain">ANCORA</button><button class="btn-dark cta" id="grBack">CAMBIA PREZZO</button></div></div>
       </section>
       <section class="screen" id="plinko">
         <div class="pl-board"><canvas id="plCanvas" width="720" height="760"></canvas></div>
@@ -362,6 +393,7 @@
     document.querySelectorAll("#rigori .zone").forEach(z => z.onclick = () => rigoriShoot(+z.dataset.z));
     $("hlStart").onclick = hiloStart; $("hlUp").onclick = () => hiloGuess(true); $("hlDn").onclick = () => hiloGuess(false); $("hlCash").onclick = hiloCash;
     $("grBuy").onclick = grattaBuy; $("grAll").onclick = grattaReveal;
+    $("grAgain").onclick = grattaBuy; $("grBack").onclick = grattaBack;
     const cv = $("grGrid"); let down = false;
     cv.addEventListener("pointerdown", e => { down = true; cv.setPointerCapture(e.pointerId); scratchAt(e); });
     cv.addEventListener("pointermove", e => { if (down) scratchAt(e); });

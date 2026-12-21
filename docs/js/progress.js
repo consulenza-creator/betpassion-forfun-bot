@@ -52,9 +52,9 @@
     { id: "natale",      n: [10, 15], t: n => `Fai ${n} giri a Natale con Ippo`, ok: () => S.owned.s_natale && natalOpen(), round: e => e.id === "s_natale" && !e.free ? 1 : 0 },
     { id: "gladiatore",  n: [10, 15], t: n => `Fai ${n} giri a Ippo Gladiatore`, ok: () => S.owned.s_gladiatore, round: e => e.id === "s_gladiatore" && !e.free ? 1 : 0 },
     { id: "slot_wins",   n: [5, 8], t: n => `Vinci ${n} volte alle slot`, round: e => slotGame(e) && e.win > 0 ? 1 : 0 },
-    { id: "rou_rounds",  n: [3, 5], t: n => `Gioca ${n} giri di roulette`, round: e => e.game === "roulette" ? 1 : 0 },
-    { id: "rou_straight",n: [2, 3], t: n => `Punta su un numero secco in ${n} giri di roulette`, round: e => e.game === "roulette" && e.straight > 0 ? 1 : 0 },
-    { id: "rou_wins",    n: [2, 3], t: n => `Vinci ${n} giri di roulette`, round: e => e.game === "roulette" && e.win > 0 ? 1 : 0 },
+    { id: "rou_rounds", ok: () => window.ROULETTE_ON,  n: [3, 5], t: n => `Gioca ${n} giri di roulette`, round: e => e.game === "roulette" ? 1 : 0 },
+    { id: "rou_straight", ok: () => window.ROULETTE_ON,n: [2, 3], t: n => `Punta su un numero secco in ${n} giri di roulette`, round: e => e.game === "roulette" && e.straight > 0 ? 1 : 0 },
+    { id: "rou_wins", ok: () => window.ROULETTE_ON,    n: [2, 3], t: n => `Vinci ${n} giri di roulette`, round: e => e.game === "roulette" && e.win > 0 ? 1 : 0 },
     { id: "bj_wins",     n: [2, 3], t: n => `Vinci ${n} mani a blackjack`, ok: () => S.owned.blackjack, round: e => e.game === "blackjack" && (e.result === "win" || e.result === "bj") ? 1 : 0 },
     { id: "bet_total",   n: [1000, 2000], t: n => `Punta in totale ${fmt(n)} monete`, bet: e => e.amount },
     { id: "win_total",   n: [1000, 1500], t: n => `Vinci in totale ${fmt(n)} monete`, round: e => e.win || 0 },
@@ -111,7 +111,16 @@
 
   /* ---------------- missioni ---------------- */
   function ensureMissions() {
-    if (S.mis && S.mis.date === today()) return;
+    if (S.mis && S.mis.date === today()) {
+      // missioni del giorno non più disponibili (es. roulette nascosta): sostituite con altre
+      const bad = S.mis.list.filter(m => !m.c && misDef(m.id) && misDef(m.id).ok && !misDef(m.id).ok());
+      if (bad.length) {
+        const free = MISSIONS.filter(m => (!m.ok || m.ok()) && !S.mis.list.some(x => x.id === m.id));
+        bad.forEach(b => { if (!free.length) return; const m = free.splice(rnd(free.length), 1)[0]; Object.assign(b, { id: m.id, n: pick(m.n), p: 0, c: false }); });
+        save();
+      }
+      return;
+    }
     const avail = MISSIONS.filter(m => !m.ok || m.ok());
     const chosen = [];
     while (chosen.length < 3 && avail.length) { const k = rnd(avail.length); chosen.push(avail.splice(k, 1)[0]); }
@@ -371,12 +380,12 @@
     $("wheelBtn").onclick = spinIppoWheel;
     const st = document.createElement("style");
     st.textContent = `
-      .lvbar { position: relative; display: flex; align-items: center; gap: 8px; margin-top: 10px; max-width: 62%; }
+      .lvbar { position: relative; display: flex; align-items: center; gap: 8px; margin-top: 10px; max-width: 64%; }
       .lvbar .lvb { font-family: var(--f-display); font-weight: 800; font-size: 13px; color: #989898; white-space: nowrap; }
       .lvbar .lvb b { font-size: 20px; color: #FFFFFF; font-style: italic; }
       .lvbar .track { flex: 1; height: 10px; border-radius: 6px; background: rgba(255,255,255,.12); overflow: hidden; }
       .lvbar .fill { height: 100%; background: var(--green-gloss); border-radius: 6px; transition: width .6s; box-shadow: 0 0 10px #50AE3A; }
-      .lvbar .xpt { position: absolute; left: 44px; top: 14px; font-size: 10px; color: #989898; }
+      .lvbar .xpt { position: static; flex: none; font-size: 10px; color: #989898; white-space: nowrap; }
       .hero { padding-bottom: 26px; }
       #hub { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
       .hb { position: relative; border-radius: 16px; padding: 10px 4px 8px; text-align: center; color: #FFFFFF;
