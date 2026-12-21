@@ -276,6 +276,8 @@ body.theme-stadio .paytable .num { color: var(--bp-white); }
 .hall-card { position: relative; display: flex; width: 100%; text-align: left; border-radius: 22px; overflow: hidden; margin-bottom: 14px; color: #FFF;
   min-height: 150px; box-shadow: 0 10px 24px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.14); }
 .hall-card:active { transform: scale(.985); }
+.hall-card .art.h3d, .hall-card .art.hx-art { background: radial-gradient(circle at 50% 45%, #2E2E2E, #111 75%) !important; }
+.hall-card .art .slot3d { width: 92%; max-height: 150px; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(0,0,0,.6)); animation: none; }
 .hall-card .art { flex: 1.05; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .hall-card .meta { flex: 1; padding: 14px 14px 14px 12px; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.85)); }
 .hall-card .name { font-family: var(--f-display); font-style: italic; font-weight: 900; font-size: 27px; line-height: 1; }
@@ -527,7 +529,7 @@ body .bj-actions button { font-size: 21px; padding: 0 4px; }
 /* roulette */
 body .bet-total { flex: none; min-width: 64px; }
 @media (max-width: 400px) { body .bet-bar { gap: 6px; } body .bet-bar .btn-dark { padding-left: 10px; padding-right: 10px; font-size: 15px; } }
-/* gratta, più o meno */
+/* gratta, alta o bassa */
 body .gr-btns .cta, body .gr-btns button { font-size: 16px; white-space: nowrap; padding: 0 6px; }
 body .hl-btns button { font-size: 20px; padding: 0 6px; }
 body #hlStart { white-space: nowrap; }
@@ -659,8 +661,8 @@ body .bigwin .t1 { white-space: nowrap; }
       <button class="btn-dark" id="rRepeat">Ripeti</button>
       <div class="bet-total"><small>Puntata totale</small><span class="num" id="rTotal">0</span></div>
     </div>
-    <div class="chips-wrap"><div class="lbl">Valore della fiche</div><div class="chips" data-game="roulette"></div></div>
-    <button class="btn3d cta" id="rouBtn">GIRA LA RUOTA</button>
+    <div class="rou-dock"><div class="chips-wrap"><div class="lbl">Valore della fiche</div><div class="chips" data-game="roulette"></div></div>
+    <button class="btn3d cta" id="rouBtn">GIRA LA RUOTA</button></div>
   </section>
 
   <!-- ===== BLACKJACK ===== -->
@@ -888,7 +890,7 @@ function renderLobby() {
   const bjLocked = !S.owned.blackjack;
   $("games").innerHTML = `
     <button class="game wide" data-g="hall">
-      <div class="art a-slot"><div class="mini-cab"><div class="win"><span>${use("s-seven")}</span><span>${use("s-heart")}</span><span>${use("s-seven")}</span></div></div></div>
+      <div class="art a-slot"><img class="cover3d" src="assets/3d/slots/sala.webp" alt=""></div>
       <div class="meta"><div class="name">Sala slot</div><div class="desc">${GAMES.hall.desc}</div><span class="btn3d play">ENTRA</span></div>
     </button>
     <button class="game" data-g="roulette">
@@ -1354,13 +1356,13 @@ function renderHall() {
       <div class="meta"><div class="name">${name}</div><div class="desc">${desc}</div><div class="tags">${tags}</div>
       ${off ? `<span class="price">Torna a dicembre</span>` : locked ? `<span class="price">${use("i-lock")}${fmt(price)}</span>` : `<span class="btn3d play">GIOCA</span>`}</div>
     </button>`;
-  let h = card("slot", { cls: "h-classic", html: `<div class="mini-cab" style="width:130px"><div class="win"><span>${use("s-seven")}</span><span>${use("s-heart")}</span><span>${use("s-seven")}</span></div></div>` },
+  let h = card("slot", { cls: "h-classic h3d", html: `<img class="slot3d" src="assets/3d/slots/classic.webp" alt="">` },
     "Frutta classica", "Tre rulli, una linea. Tre cuori pagano 100 volte.", "<span>3 rulli</span>", false);
-  h += card("s_stadium", { cls: "h-stadium", html: `<img class="side-ico" src="assets/stadium/cup.svg" style="left:10px;top:14px;transform:rotate(-12deg)"><img class="side-ico" src="assets/stadium/ball.svg" style="right:8px;bottom:12px"><img class="big-head" src="assets/ippo-head.webp" alt="">` },
+  h += card("s_stadium", { cls: "h-stadium h3d", html: `<img class="slot3d" src="assets/3d/slots/stadium.webp" alt="">` },
     "Ippo Stadium", "5 rulli e 10 linee. Ippo è il jolly, 3 porte danno 8 giri gratis con vincite doppie.", "<span>5 rulli</span><span>Giri gratis</span>", !S.owned.s_stadium, SLOTS5.s_stadium.price);
-  h += card("s_natale", { cls: "h-natale", html: `<img class="side-ico" src="assets/natale/tree.svg" style="left:8px;bottom:10px"><img class="side-ico" src="assets/natale/bonus.svg" style="right:8px;top:12px;transform:rotate(10deg)"><img class="big-head" src="assets/natale/wild.webp" alt="">` },
+  h += card("s_natale", { cls: "h-natale h3d", html: `<img class="slot3d" src="assets/3d/slots/natale.webp" alt="">` },
     "Natale con Ippo", "5 rulli e 10 linee. 3 regali aprono il gioco bonus: scegli un pacco e vinci.", `<span class="hot">Solo fino al 6 gennaio</span><span>Gioco bonus</span>`, !S.owned.s_natale, SLOTS5.s_natale.price, !natale);
-  h += card("s_gladiatore", { cls: "h-gladiatore", html: `<img class="side-ico" src="assets/gladiatore/scudo.svg" style="left:8px;top:12px;transform:rotate(-12deg)"><img class="side-ico" src="assets/gladiatore/spada.svg" style="right:6px;bottom:10px;transform:rotate(18deg)"><img class="big-head" src="assets/gladiatore/wild.webp" alt="">` },
+  h += card("s_gladiatore", { cls: "h-gladiatore h3d", html: `<img class="slot3d" src="assets/3d/slots/gladiatore.webp" alt="">` },
     "Ippo Gladiatore", "5 rulli e 10 linee. 3 Colossei danno 6 giri gratis con vincite triple.", `<span>Giri gratis ×3</span><span>Gratis arrivando a Roma</span>`, !S.owned.s_gladiatore, SLOTS5.s_gladiatore.price);
   $("hallList").innerHTML = h;
   $("hallList").querySelectorAll("[data-h]").forEach(b => b.onclick = () => {
@@ -1594,12 +1596,12 @@ window.addEventListener("DOMContentLoaded", () => load().then(state => {
   if (document.fonts) document.fonts.ready.then(() => { bowlImg = null; drawWheelFrame(); drawMiniWheel(); });
 }));
 </script>
-<script src="js/audio.js?v=20261221"></script>
-<script src="js/progress.js?v=20261221"></script>
-<script src="js/games.js?v=20261221"></script>
-<script src="js/slotsx-engine.js?v=20261221"></script>
-<script src="js/slotsx.js?v=20261221"></script>
-<script src="js/lobby-fx.js?v=20261221"></script>
-<script src="js/art3d.js?v=20261221"></script>
+<script src="js/audio.js?v=20261221b"></script>
+<script src="js/progress.js?v=20261221b"></script>
+<script src="js/games.js?v=20261221b"></script>
+<script src="js/slotsx-engine.js?v=20261221b"></script>
+<script src="js/slotsx.js?v=20261221b"></script>
+<script src="js/lobby-fx.js?v=20261221b"></script>
+<script src="js/art3d.js?v=20261221b"></script>
 </body>
 </html>
