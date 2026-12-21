@@ -875,6 +875,7 @@ if (tg && tg.BackButton) { try { tg.BackButton.onClick(() => go(PARENT[current] 
 /* =========================================================
    LOBBY
    ========================================================= */
+window.ROULETTE_ON = false;   // roulette nascosta dalla lobby finché non si decide come mostrarla da mobile
 function renderLobby() {
   const box = $("bonusBox");
   if (S.lastDaily !== today()) {
@@ -893,10 +894,10 @@ function renderLobby() {
       <div class="art a-slot"><img class="cover3d" src="assets/3d/slots/sala.webp" alt=""></div>
       <div class="meta"><div class="name">Sala slot</div><div class="desc">${GAMES.hall.desc}</div><span class="btn3d play">ENTRA</span></div>
     </button>
-    <button class="game" data-g="roulette">
+    ${window.ROULETTE_ON ? `<button class="game" data-g="roulette">
       <div class="art a-roulette"><img class="cover3d" src="assets/3d/covers/roulette.webp" alt=""></div>
       <div class="meta"><div class="name">Roulette</div><div class="desc">${GAMES.roulette.desc}</div><span class="btn3d play">GIOCA</span></div>
-    </button>
+    </button>` : ""}
     <button class="game ${bjLocked ? "locked" : ""}" data-g="blackjack">
       <div class="art a-bj"><img class="cover3d" src="assets/3d/covers/blackjack.webp" alt=""></div>
       <div class="meta"><div class="name">Blackjack</div><div class="desc">${GAMES.blackjack.desc}</div>
@@ -1596,12 +1597,12 @@ window.addEventListener("DOMContentLoaded", () => load().then(state => {
   if (document.fonts) document.fonts.ready.then(() => { bowlImg = null; drawWheelFrame(); drawMiniWheel(); });
 }));
 </script>
-<script src="js/audio.js?v=20261221b"></script>
-<script src="js/progress.js?v=20261221b"></script>
-<script src="js/games.js?v=20261221b"></script>
-<script src="js/slotsx-engine.js?v=20261221b"></script>
-<script src="js/slotsx.js?v=20261221b"></script>
-<script src="js/lobby-fx.js?v=20261221b"></script>
-<script src="js/art3d.js?v=20261221b"></script>
+<script src="js/audio.js?v=20261221c"></script>
+<script src="js/progress.js?v=20261221c"></script>
+<script src="js/games.js?v=20261221c"></script>
+<script src="js/slotsx-engine.js?v=20261221c"></script>
+<script src="js/slotsx.js?v=20261221c"></script>
+<script src="js/lobby-fx.js?v=20261221c"></script>
+<script src="js/art3d.js?v=20261221c"></script>
 </body>
 </html>
