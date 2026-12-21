@@ -59,7 +59,7 @@
     { id: "bet_total",   n: [1000, 2000], t: n => `Punta in totale ${fmt(n)} monete`, bet: e => e.amount },
     { id: "win_total",   n: [1000, 1500], t: n => `Vinci in totale ${fmt(n)} monete`, round: e => e.win || 0 },
     { id: "rigori",      n: [4, 6], t: n => `Segna ${n} rigori`, ok: () => levelOk("rigori"), round: e => e.game === "rigori" ? e.goals || 0 : 0 },
-    { id: "hilo",        n: [3, 4], t: n => `Indovina ${n} carte di fila a Più o meno`, ok: () => levelOk("hilo"), max: true, round: e => e.game === "hilo" ? e.streak || 0 : 0 },
+    { id: "hilo",        n: [3, 4], t: n => `Indovina ${n} carte di fila ad Alta o bassa`, ok: () => levelOk("hilo"), max: true, round: e => e.game === "hilo" ? e.streak || 0 : 0 },
     { id: "gratta",      n: [3, 5], t: n => `Gratta ${n} biglietti`, ok: () => levelOk("gratta"), round: e => e.game === "gratta" ? 1 : 0 },
     { id: "plinko",      n: [10, 15], t: n => `Lancia ${n} palline a Plinko`, ok: () => levelOk("plinko"), round: e => e.game === "plinko" ? 1 : 0 },
     { id: "ruota",       n: [1], t: () => `Gira la Ruota di Ippo`, wheel: () => 1 },
@@ -177,28 +177,31 @@
   let wheelAngle = 0, wheelSpinning = false;
   function drawWheel(ctxAngle) {
     const cv = $("ippoWheel"); if (!cv) return;
-    const x = cv.getContext("2d"), s = cv.width, R = s / 2, n = WHEEL.length, st = Math.PI * 2 / n;
+    const x = cv.getContext("2d"), s = cv.width, R = s / 2, n = WHEEL.length, st = Math.PI * 2 / n, RS = R * .84;
     x.clearRect(0, 0, s, s); x.save(); x.translate(R, R);
-    x.beginPath(); x.arc(0, 0, R * .98, 0, Math.PI * 2);
-    const rim = x.createLinearGradient(-R, -R, R, R); rim.addColorStop(0, "#FFFFFF"); rim.addColorStop(.5, "#828282"); rim.addColorStop(1, "#FFFFFF");
-    x.fillStyle = rim; x.fill();
     x.rotate(ctxAngle);
     WHEEL.forEach((w, k) => {
       const a0 = k * st - Math.PI / 2 - st / 2;
-      x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, R * .9, a0, a0 + st); x.closePath();
-      x.fillStyle = k % 2 ? "#1A1A1A" : (w.coins >= 1000 ? "#3A903D" : "#50AE3A"); x.fill();
-      x.strokeStyle = "#FFFFFF"; x.lineWidth = R * .012; x.stroke();
-      x.save(); x.rotate(k * st); x.fillStyle = "#FFFFFF"; x.textAlign = "center"; x.textBaseline = "middle";
-      x.font = `900 italic ${R * (w.label.length > 3 ? .12 : .15)}px "Barlow Condensed", sans-serif`;
+      x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, RS, a0, a0 + st); x.closePath();
+      const g = x.createRadialGradient(0, 0, RS * .15, 0, 0, RS);
+      if (k % 2) { g.addColorStop(0, "#3A3A3A"); g.addColorStop(.7, "#1A1A1A"); g.addColorStop(1, "#000"); }
+      else if (w.coins >= 1000) { g.addColorStop(0, "#7FD86A"); g.addColorStop(.6, "#3A903D"); g.addColorStop(1, "#1F5E22"); }
+      else { g.addColorStop(0, "#9BE887"); g.addColorStop(.6, "#50AE3A"); g.addColorStop(1, "#2E7A2B"); }
+      x.fillStyle = g; x.fill();
+      x.strokeStyle = "#F7D46B"; x.lineWidth = R * .018; x.stroke();
+      x.save(); x.rotate(k * st); x.textAlign = "center"; x.textBaseline = "middle";
+      x.font = `900 italic ${R * (w.label.length > 3 ? .13 : .16)}px "Barlow Condensed", sans-serif`;
+      x.lineJoin = "round"; x.lineWidth = R * .03; x.strokeStyle = "rgba(0,0,0,.55)"; x.fillStyle = "#FFFFFF";
       const tot = ((ctxAngle + k * st) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-      if (tot > Math.PI / 2 && tot < Math.PI * 1.5) { x.translate(0, -R * .62); x.rotate(Math.PI); x.fillText(w.label, 0, 0); }
-      else x.fillText(w.label, 0, -R * .62);
+      if (tot > Math.PI / 2 && tot < Math.PI * 1.5) { x.translate(0, -RS * .66); x.rotate(Math.PI); x.strokeText(w.label, 0, 0); x.fillText(w.label, 0, 0); }
+      else { x.strokeText(w.label, 0, -RS * .66); x.fillText(w.label, 0, -RS * .66); }
       x.restore();
     });
-    for (let k = 0; k < n; k++) { const a = k * st - Math.PI / 2 - st / 2; x.beginPath(); x.arc(Math.cos(a) * R * .94, Math.sin(a) * R * .94, R * .025, 0, Math.PI * 2); x.fillStyle = "#FFFFFF"; x.fill(); }
     x.restore();
     x.save(); x.translate(R, R);
-    x.beginPath(); x.arc(0, 0, R * .2, 0, Math.PI * 2); x.fillStyle = "#1A1A1A"; x.fill(); x.lineWidth = R * .03; x.strokeStyle = "#989898"; x.stroke();
+    const gl = x.createRadialGradient(-RS * .35, -RS * .45, 0, -RS * .35, -RS * .45, RS * 1.1);
+    gl.addColorStop(0, "rgba(255,255,255,.28)"); gl.addColorStop(.5, "rgba(255,255,255,.06)"); gl.addColorStop(1, "rgba(0,0,0,.25)");
+    x.beginPath(); x.arc(0, 0, RS, 0, Math.PI * 2); x.fillStyle = gl; x.fill();
     x.restore();
   }
   function renderRuota() {
@@ -356,7 +359,7 @@
     const app = document.querySelector(".app");
     app.insertAdjacentHTML("beforeend", `
       <section class="screen" id="missioni"><div id="misList"></div></section>
-      <section class="screen" id="ruota"><div class="wheel-wrap2"><div class="wptr"></div><canvas id="ippoWheel" width="640" height="640"></canvas><img class="wheel-ippo" src="assets/ippo-head.webp" alt=""></div>
+      <section class="screen" id="ruota"><div class="wheel-wrap2"><canvas id="ippoWheel" width="640" height="640"></canvas><img class="wheel-ring" src="assets/3d/wheel/wheel_ring.webp" alt=""><img class="wheel-hub" src="assets/3d/wheel/wheel_hub.webp" alt=""><img class="wheel-ippo" src="assets/ippo-head.webp" alt=""><img class="wptr" src="assets/3d/wheel/wheel_pointer.webp" alt=""></div>
         <p class="wheel-info" id="wheelInfo"></p><button class="btn3d cta" id="wheelBtn">GIRA GRATIS</button></section>
       <section class="screen" id="viaggio"><div id="mapBox"></div></section>
       <section class="screen" id="armadio"><div id="wrBox"></div></section>`);
@@ -422,10 +425,11 @@
       .chest-box .btn3d { height: 44px; padding: 0 16px; font-size: 20px; }
       .mis-note { font-size: 12.5px; color: var(--dim); margin-top: 14px; line-height: 1.45; }
       .wheel-wrap2 { position: relative; width: 320px; height: 320px; margin: 10px auto 0; }
-      .wheel-wrap2 canvas { width: 100%; height: 100%; filter: drop-shadow(0 12px 20px rgba(0,0,0,.6)); }
-      .wptr { position: absolute; left: 50%; top: -8px; transform: translateX(-50%); width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent;
-        border-top: 30px solid #FFFFFF; z-index: 2; filter: drop-shadow(0 3px 2px rgba(0,0,0,.5)); }
-      .wheel-ippo { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; transform: translate(-50%,-50%); }
+      .wheel-wrap2 canvas { width: 100%; height: 100%; }
+      .wptr { position: absolute; left: 50%; top: -14px; transform: translateX(-50%); width: 38px; height: auto; z-index: 3; filter: drop-shadow(0 4px 3px rgba(0,0,0,.5)); }
+      .wheel-ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 10px 18px rgba(0,0,0,.55)); }
+      .wheel-hub { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; transform: translate(-50%,-50%); filter: drop-shadow(0 4px 6px rgba(0,0,0,.5)); }
+      .wheel-ippo { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; transform: translate(-50%,-52%); }
       .wheel-info { text-align: center; color: var(--dim); font-size: 14px; margin-top: 14px; }
       .map-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 14px; background: #000; color: #FFF; margin-bottom: 8px; }
       .map-head b { font-family: var(--f-display); font-style: italic; font-size: 26px; color: #50AE3A; }

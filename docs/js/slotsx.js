@@ -56,7 +56,7 @@
   const rndf = () => Math.random();
   function geometry() {
     const cfg = CFG[X.id], box = $("gxBox");
-    const w = box.clientWidth; X.size = Math.floor(w / cfg.cols);
+    const w = box.clientWidth, hMax = Math.max(200, window.innerHeight - 470); X.size = Math.floor(Math.min(w / cfg.cols, hMax / cfg.rows));
     $("gxGrid").style.width = X.size * cfg.cols + "px"; $("gxGrid").style.height = X.size * cfg.rows + "px";
   }
   function place(el, c, r, ms, delay) {
@@ -220,9 +220,9 @@
 
   /* ---------------- Sala slot: nuove macchine ---------------- */
   const ART = {
-    x_tasselli: `<div class="hx-tiles">${["ippo", "heart", "seven", "wild"].map(s => symHTML("x_tasselli", s)).join("")}</div>`,
-    x_gemme: `<div class="hx-gems">${["heart", "ruby", "diamond", "emerald", "onyx"].map(s => `<i>${GEMS[s]}</i>`).join("")}</div>`,
-    x_derby: `<div class="hx-derby">${["cup", "ball", "cup", "ball", "ball", "cup", "scarf", "scarf", "ball"].map(s => `<img src="assets/stadium/${s}.svg" alt="">`).join("")}</div><img class="big-head" src="assets/ippo-head.webp" alt="" style="position:absolute;width:70px;height:70px;right:6px;bottom:6px">`,
+    x_tasselli: `<img class="slot3d" src="assets/3d/slots/tasselli.webp" alt="">`,
+    x_gemme: `<img class="slot3d" src="assets/3d/slots/gemme.webp" alt="">`,
+    x_derby: `<img class="slot3d" src="assets/3d/slots/derby.webp" alt="">`,
   };
   function addHallCards() {
     const list = $("hallList"); if (!list) return;

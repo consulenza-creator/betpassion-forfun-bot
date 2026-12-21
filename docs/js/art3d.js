@@ -58,6 +58,43 @@
       body .ippo-dress.in-hero { height: 206px; }
       body .ippo-dress.big { height: 296px; }
       .wr-hint { text-align: center; font-size: 12.5px; color: var(--dim); margin: 6px 0 2px; }
+      /* ===== COMPATTO: meno scroll nei giochi ===== */
+      body .screen .result { margin-top: 6px; min-height: 28px; font-size: 20px; }
+      body .screen .chips-wrap { margin-top: 8px; padding: 7px 8px 9px; }
+      body .screen .chips-wrap .lbl { margin-bottom: 5px; font-size: 11.5px; }
+      body .screen .chips .chip { width: 46px; height: 46px; }
+      body .screen .cta { margin-top: 10px; height: 54px; font-size: 27px; }
+      body .art .slot3d { width: 92%; max-height: 150px; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(0,0,0,.6)); }
+      body .fx-slide .art .slot3d { width: 104px; max-height: 104px; }
+      body .hall-card .art.h3d::before, body .hall-card .art.h3d::after, body .hall-card .art.hx-art::before, body .hall-card .art.hx-art::after { display: none; }
+      body .gr-btns { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } body .gr-btns .cta { font-size: 19px; padding: 0 6px; white-space: nowrap; }
+      /* roulette */
+      body #roulette .wheel-box { width: 170px; height: 170px; }
+      body #roulette.focus .wheel-box { width: min(100%, 340px); height: min(calc(100vw - 28px), 340px); }
+      body #roulette .table-wrap { margin-top: 6px; padding: 14px 14px; }
+      body .rtable { grid-template-rows: 32px repeat(12, 27px) 30px; }
+      body .rtable .rc { font-size: 16px; } body .rtable .rc.n .disc { width: 23px; height: 23px; } body .rtable .rc.zero { font-size: 19px; }
+      body #roulette .bet-bar { margin-top: 8px; }
+      body #roulette .rou-dock { position: sticky; bottom: 44px; z-index: 6; margin: 0 -14px; padding: 4px 14px 8px; background: linear-gradient(rgba(26,26,26,0), #1A1A1A 16px); }
+      /* slot */
+      body .cab-inner { padding: 8px 10px 12px; }
+      body .gx .gx-mults { margin: 0 0 4px; min-height: 26px; }
+      /* rigori, plinko, alta o bassa, blackjack */
+      body .pitch { height: 280px; }
+      body .goal { top: 18px; }
+      body #plCanvas { height: 330px; width: auto; }
+      body .hl-table { padding: 12px 14px; }
+      body .bj-table { padding: 14px 14px 10px; }
+      body .bj-table .arc { margin: 4px 0; }
+      body .hand { min-height: 92px; margin-top: 4px; }
+      body .hand .pc { width: 62px; height: 88px; }
+      /* gratta */
+      body .ticket2 { padding: 10px 12px; }
+      body .t2head { margin-bottom: 6px; } body .t2head img { width: 42px; } body .t2head b { font-size: 24px; }
+      body .t2area { width: min(100%, 272px); margin: 0 auto; }
+      body .t2legend { margin-top: 6px; font-size: 12px; gap: 2px 8px; }
+      /* ruota di Ippo */
+      body .wheel-wrap2 { width: 300px; height: 300px; margin-top: 18px; }
       .wprev img { max-width: 100%; max-height: 100%; object-fit: contain; }
     `;
     document.head.appendChild(st);

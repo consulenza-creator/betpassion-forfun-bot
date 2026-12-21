@@ -5,7 +5,7 @@
 (() => {
   Object.assign(GAMES, {
     rigori: { name: "Rigori di Ippo", desc: "Batti Ippo dal dischetto: ogni gol alza il premio." },
-    hilo:   { name: "Più o meno", desc: "La prossima carta è più alta o più bassa?" },
+    hilo:   { name: "Alta o bassa", desc: "La prossima carta è più alta o più bassa?" },
     gratta: { name: "Gratta di Ippo", desc: "Gratta e trova tre simboli uguali." },
     plinko: { name: "Plinko", desc: "La pallina rimbalza tra i chiodi fino al premio." },
   });
@@ -174,38 +174,57 @@
     }
     gt = { stake, cells, mult, sym, done: false };
     busy = true;
-    $("grGrid").innerHTML = cells.map(s => `<div class="gcell">${grSym(s)}</div>`).join("");
-    $("grCover").style.opacity = 1; $("grCover").style.pointerEvents = "auto"; paintCover();
+    $("grGrid").innerHTML = cells.map(s => `<div class="gcell"><div class="gsym">${grSym(s)}</div><canvas class="gcv" width="220" height="220"></canvas></div>`).join("");
+    gt.open = Array(9).fill(false); paintCover();
     $("grAll").disabled = false; $("grBuy").disabled = true;
-    setResult("grMsg", "Gratta con il dito!", false);
+    setResult("grMsg", "Gratta le caselle una alla volta!", false);
   }
-  function paintCover() {
-    const c = $("grCover"), x = c.getContext("2d"), w = c.width, h = c.height;
-    x.globalCompositeOperation = "source-over";
-    const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#FFFFFF"); g.addColorStop(.35, "#989898"); g.addColorStop(.5, "#828282"); g.addColorStop(.7, "#FFFFFF"); g.addColorStop(1, "#989898");
+  function paintCell(c) {
+    const x = c.getContext("2d"), w = c.width, h = c.height;
+    x.globalCompositeOperation = "source-over"; x.clearRect(0, 0, w, h);
+    const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#F4F4F4"); g.addColorStop(.3, "#B8B8B8"); g.addColorStop(.48, "#8C8C8C"); g.addColorStop(.62, "#E6E6E6"); g.addColorStop(1, "#9A9A9A");
     x.fillStyle = g; x.fillRect(0, 0, w, h);
-    x.fillStyle = "rgba(26,26,26,.18)"; x.font = `900 italic ${w * .09}px "Barlow Condensed", sans-serif`; x.textAlign = "center";
-    for (let yy = 0; yy < 5; yy++) for (let xx = 0; xx < 3; xx++) x.fillText("GRATTA", (xx + .5 + (yy % 2) * .5 - .25) * w / 3, (yy + .7) * h / 5);
-    c._moves = 0;
+    const sh = x.createRadialGradient(w * .3, h * .25, 4, w * .3, h * .25, w * .7); sh.addColorStop(0, "rgba(255,255,255,.7)"); sh.addColorStop(1, "rgba(255,255,255,0)");
+    x.fillStyle = sh; x.fillRect(0, 0, w, h);
+    x.strokeStyle = "rgba(255,255,255,.18)"; x.lineWidth = 3;
+    for (let k = -h; k < w; k += 16) { x.beginPath(); x.moveTo(k, h); x.lineTo(k + h, 0); x.stroke(); }
+    x.font = `900 italic ${w * .5}px "Barlow Condensed", sans-serif`; x.textAlign = "center"; x.textBaseline = "middle";
+    x.fillStyle = "rgba(0,0,0,.25)"; x.fillText("?", w / 2 + 4, h / 2 + 7);
+    x.fillStyle = "#3A903D"; x.fillText("?", w / 2, h / 2 + 3);
+    c._moves = 0; c.style.opacity = 1;
+  }
+  function paintCover() { document.querySelectorAll("#grGrid .gcv").forEach(paintCell); }
+  function cellAt(e) {
+    const g = $("grGrid"), r = g.getBoundingClientRect();
+    const col = Math.floor((e.clientX - r.left) / r.width * 3), row = Math.floor((e.clientY - r.top) / r.height * 3);
+    if (col < 0 || col > 2 || row < 0 || row > 2) return -1;
+    return row * 3 + col;
   }
   function scratchAt(e) {
     if (!gt || gt.done) return;
-    const c = $("grCover"), r = c.getBoundingClientRect(), x = c.getContext("2d");
-    const pts = e.touches ? [...e.touches] : [e];
-    pts.forEach(p => {
-      const px = (p.clientX - r.left) * c.width / r.width, py = (p.clientY - r.top) * c.height / r.height;
-      x.globalCompositeOperation = "destination-out"; x.fillStyle = "#000"; x.beginPath(); x.arc(px, py, c.width * .085, 0, Math.PI * 2); x.fill();
-    });
-    if (++c._moves % 6 === 0) { sfx("scratch"); checkCleared(); }
+    const k = cellAt(e); if (k < 0 || gt.open[k]) return;
+    const cell = $("grGrid").children[k], c = cell.querySelector(".gcv"), r = c.getBoundingClientRect(), x = c.getContext("2d");
+    const px = (e.clientX - r.left) * c.width / r.width, py = (e.clientY - r.top) * c.height / r.height;
+    x.globalCompositeOperation = "destination-out"; x.fillStyle = "#000"; x.beginPath(); x.arc(px, py, c.width * .2, 0, Math.PI * 2); x.fill();
+    if (++c._moves % 3 === 0) sfx("scratch");
+    if (c._moves % 4 === 0) checkCell(k);
   }
-  function checkCleared() {
-    const c = $("grCover"), d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+  function checkCell(k) {
+    if (!gt || gt.done || gt.open[k]) return;
+    const c = $("grGrid").children[k].querySelector(".gcv"), d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
     let clear = 0, tot = 0; for (let i = 3; i < d.length; i += 64) { tot++; if (d[i] < 20) clear++; }
-    if (clear / tot > .5) grattaReveal();
+    if (clear / tot > .45) openCell(k);
   }
+  function openCell(k) {
+    gt.open[k] = true; const cell = $("grGrid").children[k];
+    cell.querySelector(".gcv").style.opacity = 0; cell.classList.add("open"); sfx("chip");
+    if (gt.open.every(Boolean)) grattaReveal();
+  }
+  function checkCleared() { if (gt && !gt.done) gt.open.forEach((o, k) => { if (!o) checkCell(k); }); }
   function grattaReveal() {
     if (!gt || gt.done) return;
-    gt.done = true; $("grCover").style.opacity = 0; $("grCover").style.pointerEvents = "none"; $("grAll").disabled = true;
+    gt.done = true; $("grAll").disabled = true;
+    [...$("grGrid").children].forEach(el => { el.querySelector(".gcv").style.opacity = 0; el.classList.add("open"); });
     const win = Math.round(gt.stake * gt.mult);
     if (win) {
       [...$("grGrid").children].forEach((el, k) => { if (gt.cells[k] === gt.sym) el.classList.add("hit"); });
@@ -287,7 +306,7 @@
     if (id === "rigori") rigoriRender();
     if (id === "hilo") hiloRender();
     if (id === "plinko") plinkoDraw();
-    if (id === "gratta" && !gt) { $("grGrid").innerHTML = Array(9).fill(0).map(() => `<div class="gcell"></div>`).join(""); paintCover(); }
+    if (id === "gratta" && !gt) { $("grGrid").innerHTML = Array(9).fill(0).map(() => `<div class="gcell"><div class="gsym"></div><canvas class="gcv" width="220" height="220"></canvas></div>`).join(""); paintCover(); }
   });
   on("init", () => {
     document.querySelector(".app").insertAdjacentHTML("beforeend", `
@@ -325,7 +344,7 @@
       <section class="screen" id="gratta">
         <div class="ticket2">
           <div class="t2head"><img src="assets/ippo-head.webp" alt=""><div><b>GRATTA DI IPPO</b><span>Trova 3 simboli uguali</span></div></div>
-          <div class="t2area"><div class="ggrid" id="grGrid"></div><canvas id="grCover" width="600" height="600"></canvas></div>
+          <div class="t2area"><div class="ggrid" id="grGrid"></div></div>
           <div class="t2legend">${GRATTA.map(([m, , s]) => `<span>${grSym(s)}${grSym(s)}${grSym(s)} <b>×${m}</b></span>`).join("")}</div>
         </div>
         <div class="result" id="grMsg">Compra un biglietto e gratta</div>
@@ -343,7 +362,7 @@
     document.querySelectorAll("#rigori .zone").forEach(z => z.onclick = () => rigoriShoot(+z.dataset.z));
     $("hlStart").onclick = hiloStart; $("hlUp").onclick = () => hiloGuess(true); $("hlDn").onclick = () => hiloGuess(false); $("hlCash").onclick = hiloCash;
     $("grBuy").onclick = grattaBuy; $("grAll").onclick = grattaReveal;
-    const cv = $("grCover"); let down = false;
+    const cv = $("grGrid"); let down = false;
     cv.addEventListener("pointerdown", e => { down = true; cv.setPointerCapture(e.pointerId); scratchAt(e); });
     cv.addEventListener("pointermove", e => { if (down) scratchAt(e); });
     cv.addEventListener("pointerup", () => { down = false; checkCleared(); });
@@ -407,7 +426,9 @@
       .gcell { display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #FFFFFF; box-shadow: inset 0 0 0 2px rgba(26,26,26,.08); }
       .gcell { min-height: 0; overflow: hidden; } .gcell svg, .gcell img { width: 64px; height: 64px; max-width: 70%; max-height: 70%; object-fit: contain; }
       .gcell.hit { animation: cellhit .6s ease-in-out 4; background: rgba(80,174,58,.25); }
-      #grCover { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; transition: opacity .5s; cursor: pointer; }
+      .ggrid { touch-action: none; cursor: pointer; } .gcell { position: relative; box-shadow: 0 3px 0 rgba(0,0,0,.25), inset 0 0 0 2px rgba(26,26,26,.08); }
+      .gcv { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 10px; transition: opacity .35s; pointer-events: none; }
+      .gcell.open .gsym { animation: gpop .35s ease-out; } @keyframes gpop { from { transform: scale(.6); } }
       .t2legend { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px 8px; margin-top: 10px; font-size: 13px; }
       .t2legend span { display: flex; align-items: center; gap: 1px; } .t2legend svg, .t2legend img { width: 16px; height: 16px; } .t2legend b { margin-left: 4px; font-family: var(--f-display); font-size: 16px; }
       .gr-btns { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; } .gr-btns .cta { font-size: 22px; }
