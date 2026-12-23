@@ -44,5 +44,6 @@ python bot.py
 - `assets/`: logo, pose di Ippo, simboli delle slot.
 - `assets/3d/`: grafica 3D generata con ElevenLabs (simboli, copertine, icone, fiches, accessori di Ippo, sfondi). `js/art3d.js` applica fiches, sfondi e misure degli accessori.
 - Roulette nascosta dalla lobby: in `index.html` c'è `window.ROULETTE_ON = false`. Rimettendolo a `true` tornano la carta in lobby e le missioni della roulette.
+- `docs/js/extra.js`: calendario di 7 giorni, trofei e record personali, pulsante "Sfida un amico" (tutto salvato nel telefono del giocatore, nessun server).
 
 I parametri principali (premi, prezzi, livelli, probabilità) sono in cima a ogni file. Tutti i giochi restituiscono in media circa il 90% delle monete puntate.
