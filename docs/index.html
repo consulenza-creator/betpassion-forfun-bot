@@ -117,9 +117,9 @@ body.theme-giorno .logo-img.light-bg { display: block; filter: none; }
 .hero .bubble { position: absolute; right: 128px; top: -22px; background: #FFFFFF; color: #1A1A1A; font-family: var(--f-display); font-weight: 800; font-size: 15px;
   padding: 6px 10px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,.35); white-space: nowrap; }
 .hero .bubble::after { content: ""; position: absolute; right: -6px; top: 50%; border: 6px solid transparent; border-left-color: #FFFFFF; transform: translateY(-50%); }
-.ippo-react { position: fixed; z-index: 55; right: 8px; bottom: 44px; height: 150px; width: auto; pointer-events: none;
-  filter: drop-shadow(0 8px 12px rgba(0,0,0,.6)); transform: translateY(200px); transition: transform .35s cubic-bezier(.2,1.4,.4,1); }
-.ippo-react.show { transform: translateY(0); }
+.ippo-react { position: fixed; z-index: 55; right: 6px; top: calc(58px + env(safe-area-inset-top)); height: 72px; width: auto; pointer-events: none;
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,.6)); transform: translateX(130px); opacity: 0; transition: transform .3s ease-out, opacity .3s ease-out; }
+.ippo-react.show { transform: translateX(0); opacity: 1; }
 .bigwin .ippo { position: relative; height: 210px; width: auto; margin-bottom: -6px; filter: drop-shadow(0 10px 18px rgba(0,0,0,.6)); animation: zoom .5s cubic-bezier(.2,1.6,.4,1), jump .8s .5s ease-in-out infinite; }
 @keyframes jump { 50% { transform: translateY(-12px); } }
 .hero .coins-art { position: absolute; right: 10px; top: 8px; width: 120px; height: 100px; }
@@ -1597,12 +1597,13 @@ window.addEventListener("DOMContentLoaded", () => load().then(state => {
   if (document.fonts) document.fonts.ready.then(() => { bowlImg = null; drawWheelFrame(); drawMiniWheel(); });
 }));
 </script>
-<script src="js/audio.js?v=20261221e"></script>
-<script src="js/progress.js?v=20261221e"></script>
-<script src="js/games.js?v=20261221e"></script>
-<script src="js/slotsx-engine.js?v=20261221e"></script>
-<script src="js/slotsx.js?v=20261221e"></script>
-<script src="js/lobby-fx.js?v=20261221e"></script>
-<script src="js/art3d.js?v=20261221e"></script>
+<script src="js/audio.js?v=20261223a"></script>
+<script src="js/progress.js?v=20261223a"></script>
+<script src="js/games.js?v=20261223a"></script>
+<script src="js/slotsx-engine.js?v=20261223a"></script>
+<script src="js/slotsx.js?v=20261223a"></script>
+<script src="js/lobby-fx.js?v=20261223a"></script>
+<script src="js/art3d.js?v=20261223a"></script>
+<script src="js/extra.js?v=20261223a"></script>
 </body>
 </html>
