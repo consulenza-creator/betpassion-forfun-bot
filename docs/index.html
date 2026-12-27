@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>BetpassionFun</title>
+<title>PassionFun</title>
+<link rel="icon" type="image/png" href="assets/icon-passionfun-180.png">
+<link rel="apple-touch-icon" href="assets/icon-passionfun-180.png">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,7 +76,7 @@ body.theme-giorno .topbar { background: linear-gradient(180deg, rgba(255,255,255
 .logo .lg-passion { color: var(--bp-green-light); }
 body.theme-stadio .logo .lg-passion { color: var(--bp-white); }
 .logo svg { width: 18px; height: 18px; }
-.logo-img { height: 28px; width: auto; display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
+.logo-img { height: 32px; width: auto; display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
 .logo-img.light-bg { display: none; }
 body.theme-giorno .logo-img.dark-bg { display: none; }
 body.theme-giorno .logo-img.light-bg { display: block; filter: none; }
@@ -506,7 +508,7 @@ body .app { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 body .topbar { background: var(--bg); box-shadow: 0 8px 12px -8px rgba(0,0,0,.55); gap: 8px; }
 body.theme-giorno .topbar { background: var(--bg); box-shadow: 0 8px 12px -8px rgba(0,0,0,.15); }
 body #titleArea { flex: 1; min-width: 0; }
-body .logo-img { max-width: 100%; height: auto; max-height: 28px; }
+body .logo-img { max-width: 100%; height: auto; max-height: 32px; }
 body .topbar .back { max-width: 100%; min-width: 0; font-size: 20px; }
 body .topbar .back svg { flex: none; }
 body .topbar .back .bk-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
@@ -588,7 +590,7 @@ body .bigwin .t1 { white-space: nowrap; }
       <span class="big num" id="bigBalance">0</span>
       <span class="unit">monete for fun</span>
       <div class="clip"></div>
-      <img class="ippo" src="assets/ippo-p1.webp" alt="Ippo, la mascotte di BetpassionFun">
+      <img class="ippo" src="assets/ippo-p1.webp" alt="Ippo, la mascotte di PassionFun">
       <div class="bubble" id="ippoSays">Ciao! Si gioca?</div>
     </div>
     <div id="bonusBox"></div>
@@ -857,7 +859,7 @@ function go(id) {
   $("ippoReact").classList.remove("show");
   document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
   $("titleArea").innerHTML = id === "lobby"
-    ? `<img class="logo-img dark-bg" src="assets/logo-betpassionfun.png" alt="BetpassionFun"><img class="logo-img light-bg" src="assets/logo-betpassionfun-light.png" alt="BetpassionFun">`
+    ? `<img class="logo-img dark-bg" src="assets/logo-passionfun.png" alt="PassionFun"><img class="logo-img light-bg" src="assets/logo-passionfun.png" alt="PassionFun">`
     : `<button class="back" id="backBtn">${use("i-back")}<span class="bk-t">${id === "slot5" ? SLOTS5[s5.id].name : (GAMES[id] || { name: "" }).name}</span></button>`;
   if (id !== "lobby") $("backBtn").onclick = () => go(PARENT[id] || "lobby");
   current = id;
@@ -1597,13 +1599,13 @@ window.addEventListener("DOMContentLoaded", () => load().then(state => {
   if (document.fonts) document.fonts.ready.then(() => { bowlImg = null; drawWheelFrame(); drawMiniWheel(); });
 }));
 </script>
-<script src="js/audio.js?v=20261223a"></script>
-<script src="js/progress.js?v=20261223a"></script>
-<script src="js/games.js?v=20261223a"></script>
-<script src="js/slotsx-engine.js?v=20261223a"></script>
-<script src="js/slotsx.js?v=20261223a"></script>
-<script src="js/lobby-fx.js?v=20261223a"></script>
-<script src="js/art3d.js?v=20261223a"></script>
-<script src="js/extra.js?v=20261223a"></script>
+<script src="js/audio.js?v=20261227a"></script>
+<script src="js/progress.js?v=20261227a"></script>
+<script src="js/games.js?v=20261227a"></script>
+<script src="js/slotsx-engine.js?v=20261227a"></script>
+<script src="js/slotsx.js?v=20261227a"></script>
+<script src="js/lobby-fx.js?v=20261227a"></script>
+<script src="js/art3d.js?v=20261227a"></script>
+<script src="js/extra.js?v=20261227a"></script>
 </body>
 </html>
