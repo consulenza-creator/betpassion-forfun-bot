@@ -108,7 +108,7 @@
       </div>
       <button class="btn3d share-b" id="shareBtn">SFIDA UN AMICO</button>
       <h3 class="tro-h">Trofei <span>${got}/${TROPHIES.length}</span></h3>${list}`;
-    $("shareBtn").onclick = () => share(st.best > 0 ? `La mia vincita più alta su BetpassionFun è di ${fmt(st.best)} monete. Riesci a fare di meglio?` : null);
+    $("shareBtn").onclick = () => share(st.best > 0 ? `La mia vincita più alta su PassionFun è di ${fmt(st.best)} monete. Riesci a fare di meglio?` : null);
     document.querySelectorAll(".tro-c").forEach(b => b.onclick = () => {
       const tr = TROPHIES.find(x => x.id === b.dataset.id); if (!tr || S.st.tr.includes(tr.id) || !done(tr)) return;
       S.st.tr.push(tr.id); addCoins(tr.c); coinBurst(b, 10); sfx("star"); haptic("success");
@@ -120,7 +120,7 @@
   function share(text) {
     const uid = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) || "";
     const url = `https://t.me/${BOT}${uid ? `?start=amico_${uid}` : ""}`;
-    const msg = (text || "Gioca con me a BetpassionFun: slot, rigori e gratta e vinci con monete for fun!") +
+    const msg = (text || "Gioca con me a PassionFun: slot, rigori e gratta e vinci con monete for fun!") +
       " Monete virtuali senza valore, solo per divertirsi. 18+";
     const link = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(msg)}`;
     try { if (tg && tg.openTelegramLink) { tg.openTelegramLink(link); return; } } catch (e) {}
@@ -150,7 +150,7 @@
     $("calPop").onclick = e => { if (e.target.id === "calPop") $("calPop").classList.remove("show"); };
     /* condividi dalla schermata di grande vincita */
     $("bigwin").insertAdjacentHTML("beforeend", `<button class="btn-dark bw-share" id="bwShare">CONDIVIDI</button>`);
-    $("bwShare").onclick = e => { e.stopPropagation(); share(`Ho appena vinto ${$("bigwinAmt").textContent.replace("+", "")} monete su BetpassionFun! Riesci a battermi?`); };
+    $("bwShare").onclick = e => { e.stopPropagation(); share(`Ho appena vinto ${$("bigwinAmt").textContent.replace("+", "")} monete su PassionFun! Riesci a battermi?`); };
     renderRow();
     /* il calendario si apre da solo la prima volta del giorno */
     setTimeout(() => { if (S && !calState().claimed && current === "lobby") openCal(); }, 1200);
