@@ -1,9 +1,8 @@
 /* =========================================================
-   CITTÀ DI IPPO (stile Royal Match), LEGA SETTIMANALE, REGALO DI IPPO
+   CITTÀ DI IPPO (stile Royal Match) E REGALO DI IPPO
    - Le stelle si spendono per costruire i 5 pezzi di ogni città.
    - Città completata: premio e viaggio verso la successiva.
    - Stelle anche giocando (1 ogni 15 partite, max 8 al giorno).
-   - Lega settimanale contro rivali simulati, dichiarati come tali.
    - Regalo di Ippo ogni 4 ore.
    Tutto resta nel salvataggio del giocatore (nessun server).
    ========================================================= */
@@ -50,7 +49,6 @@
     }
     s.city.pd = s.city.pd || ""; s.city.pn = s.city.pn || 0; s.city.pr = s.city.pr || 0;
     s.gift = s.gift || 0;
-    s.lega = s.lega || { w: "", pts: 0, last: null };
   });
 
   /* ---------------- stelle giocando ---------------- */
@@ -58,7 +56,6 @@
     if (!S || !S.city) return;
     const c = S.city;
     if (c.pd !== today()) { c.pd = today(); c.pn = 0; }
-    legaAdd(e.win || 0);
     if (c.pn >= PLAY_MAX) { save(); return; }
     c.pr++;
     if (c.pr >= PLAY_EVERY) { c.pr = 0; c.pn++; S.stars++; toast("+1 ★ per costruire la tua città"); sfx("star"); renderRow(); }
@@ -71,7 +68,7 @@
     if (S.city.b[k]) return;
     if (k !== nextK()) { toast("Costruisci prima il pezzo che lampeggia"); return; }
     if (S.stars < price) { toast(`Ti mancano ${price - S.stars} ★: completa le missioni o gioca ancora`); haptic("error"); return; }
-    S.stars -= price; S.city.b[k] = true; addXP(40 * price); save();
+    S.stars -= price; S.city.b[k] = true; addXP(40 * price); if (window.passAdd) passAdd(10); save();
     sfx("unlock"); haptic("success");
     renderCity(k);
     if (built() === 5) setTimeout(cityDone, 1100);
@@ -146,7 +143,7 @@
         <img class="cm-pawn" id="cmPawn" src="assets/3d/pawn.webp" alt="Ippo"></div>
       <button class="btn3d cta" id="cmOk">${to != null ? `BENVENUTO A ${CITIES[to].n.toUpperCase()}!` : "CHIUDI"}</button>`;
     pop.classList.add("show");
-    $("cmOk").onclick = () => pop.classList.remove("show");
+    $("cmOk").onclick = () => { pop.classList.remove("show"); if (to != null && window.giveStickers) giveStickers(3, `Pacchetto per aver completato ${CITIES[from].n}`); };
     const grid = $("cityMapBox").querySelector(".cm-grid"), pawn = $("cmPawn");
     const at = i => { const el = grid.querySelector(`[data-i="${i}"]`); return { x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight * .62 }; };
     const place = (p, lift) => { pawn.style.left = p.x + "px"; pawn.style.top = (p.y - lift) + "px"; };
@@ -163,67 +160,18 @@
     });
   }
 
-  /* ---------------- lega settimanale (rivali simulati) ---------------- */
-  const RIVALS = ["Ippo Bot", "Zebra Zeno", "Leo Leone", "Gina Giraffa", "Bruno Orso", "Tina Tigre", "Kiko Koala", "Pino Pinguino", "Lola Lama", "Max Volpe", "Rita Rana", "Ugo Gufo", "Sara Foca", "Nico Panda"];
-  const weekId = () => { const d = new Date(), day = (d.getUTCDay() + 6) % 7; const m = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - day)); return m.toISOString().slice(0, 10); };
-  const weekFrac = () => { const d = new Date(), day = (d.getUTCDay() + 6) % 7; return Math.min(1, (day * 86400 + d.getUTCHours() * 3600 + d.getUTCMinutes() * 60) / (7 * 86400)); };
-  const seedRnd = seed => () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
-  const LEGA_PRIZES = [5000, 3000, 2000, 1000, 1000, 500, 500, 500, 500, 500];
-  function rivals(w, frac) {
-    const r = seedRnd([...w].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7) >>> 0);
-    return RIVALS.map(n => {
-      const target = Math.round((300 + Math.pow(r(), 1.6) * 7000) / 10) * 10, shape = .7 + r() * .6;
-      return { n, pts: Math.round(target * Math.pow(frac, shape)), bot: true };
-    });
-  }
-  function table(w, frac, myPts) {
-    return rivals(w, frac).concat([{ n: "Tu", pts: myPts, me: true }]).sort((a, b) => b.pts - a.pts);
-  }
-  function legaRoll() {
-    const w = weekId(), L = S.lega;
-    if (L.w === w) return;
-    if (L.w && L.pts > 0) {                                  // settimana chiusa: posizione finale
-      const pos = table(L.w, 1, L.pts).findIndex(x => x.me) + 1;
-      L.last = { w: L.w, pos, prize: LEGA_PRIZES[pos - 1] || 0, claimed: false };
-    }
-    L.w = w; L.pts = 0; save();
-  }
-  function legaAdd(win) { legaRoll(); S.lega.pts += Math.round(win / 10) + 1; }
-  function renderLega() {
-    legaRoll();
-    const L = S.lega, t = table(L.w, weekFrac(), L.pts), me = t.findIndex(x => x.me);
-    const end = new Date(Date.parse(L.w + "T00:00:00Z") + 7 * 864e5), left = Math.max(0, end - Date.now());
-    const dd = Math.floor(left / 864e5), hh = Math.floor(left % 864e5 / 36e5);
-    const prev = L.last && !L.last.claimed && L.last.prize ? `<div class="lg-prev"><span>Settimana scorsa sei arrivato <b>${L.last.pos}°</b></span><button class="btn3d" id="lgClaim">+${fmt(L.last.prize)}</button></div>` : "";
-    $("legaBox").innerHTML = `${prev}
-      <div class="lg-head"><b>Lega di Ippo</b><small>Finisce tra ${dd}g ${hh}h · premi ai primi 10</small></div>
-      <p class="lg-note">Per ora sfidi i rivali di Ippo, giocatori simulati. Quando arriveranno altri utenti la classifica diventerà vera. Ogni partita vale punti: 1 punto più 1 ogni 10 monete vinte.</p>
-      <div class="lg-list">${t.map((x, i) => `<div class="lg-r ${x.me ? "me" : ""}"><span class="lg-p">${i + 1}</span><span class="lg-n">${x.n}${x.bot ? " <em>BOT</em>" : ""}</span><span class="lg-pt">${fmt(x.pts)}</span><span class="lg-z">${LEGA_PRIZES[i] ? fmt(LEGA_PRIZES[i]) : ""}</span></div>`).join("")}</div>`;
-    if ($("lgClaim")) $("lgClaim").onclick = e => { L.last.claimed = true; addCoins(L.last.prize); coinBurst(e.target, 12); sfx("levelup"); save(); renderLega(); renderRow(); };
-    const meEl = $("legaBox").querySelector(".lg-r.me"); if (meEl && me > 6) setTimeout(() => meEl.scrollIntoView({ block: "center" }), 50);
-  }
-
   /* ---------------- regalo di Ippo ogni 4 ore ---------------- */
   const giftLeft = () => Math.max(0, S.gift + GIFT_H * 36e5 - Date.now());
   function claimGift(btn) {
     if (giftLeft() > 0) { toast("Il prossimo regalo non è ancora pronto"); return; }
     const v = GIFT_COINS[Math.floor(Math.random() * GIFT_COINS.length)];
     S.gift = Date.now(); addCoins(v); coinBurst(btn, 10); sfx("win"); haptic("success"); toast(`Regalo di Ippo: +${v} monete`); save(); renderRow();
+    if (window.giveStickers) setTimeout(() => giveStickers(1, "Il Regalo di Ippo contiene anche una figurina"), 600);
   }
 
-  /* ---------------- riga in home: lega e regalo ---------------- */
-  const fmtLeft = ms => { const h = Math.floor(ms / 36e5), m = Math.ceil(ms % 36e5 / 6e4); return h ? `${h}h ${m}m` : `${m} min`; };
-  function renderRow() {
-    const row = $("cityRow"); if (!row || !S) return;
-    legaRoll();
-    const gl = giftLeft(), t = table(S.lega.w, weekFrac(), S.lega.pts), pos = t.findIndex(x => x.me) + 1;
-    const prize = S.lega.last && !S.lega.last.claimed && S.lega.last.prize;
-    row.innerHTML = `
-      <button class="xr" id="xrGift"><img src="assets/3d/icons/coins.webp" alt=""><span><b>Regalo</b><small>${gl ? `Tra ${fmtLeft(gl)}` : "Pronto!"}</small></span>${gl ? "" : `<i class="badge">1</i>`}</button>
-      <button class="xr" id="xrLega"><img src="assets/3d/covers/cup.webp" alt=""><span><b>Lega</b><small>${pos}° posto</small></span>${prize ? `<i class="badge">!</i>` : ""}</button>`;
-    $("xrGift").onclick = e => { tap(); claimGift(e.currentTarget); };
-    $("xrLega").onclick = () => { tap(); go("lega"); };
-  }
+  /* ---------------- riga in home: la disegna events.js ---------------- */
+  window.cityGift = { left: giftLeft, claim: claimGift };
+  function renderRow() { if (window.renderEvents) renderEvents(); }
   function renderHubBadge() {
     const b = document.querySelector('#hub [data-s="viaggio"]'); if (!b || !S || !S.city) return;
     const k = nextK(), can = k >= 0 && S.stars >= cost(S.city.c, k);
@@ -243,8 +191,6 @@
     el.classList.add("show"); haptic("success");
   }
 
-  GAMES.lega = { name: "Lega di Ippo" };
-  on("screen", id => { if (id === "lega") renderLega(); });
   on("lobby", () => { renderRow(); renderHubBadge(); });
   setInterval(() => { if (current === "lobby") renderRow(); }, 60000);
 
@@ -252,7 +198,6 @@
     const vg = $("viaggio"); if (vg) vg.insertAdjacentHTML("afterbegin", `<div id="cityBox"></div>`);
     if ($("mapBox")) $("mapBox").style.display = "none";
     const xr = $("xtraRow"); if (xr) xr.insertAdjacentHTML("afterend", `<div id="cityRow"></div>`);
-    document.querySelector(".app").insertAdjacentHTML("beforeend", `<section class="screen" id="lega"><div id="legaBox"></div></section>`);
     document.body.insertAdjacentHTML("beforeend", `<div class="cal-pop" id="cityMapPop"><div class="cal-card" id="cityMapBox"></div></div>`);
     $("cityMapPop").onclick = e => { if (e.target.id === "cityMapPop") $("cityMapPop").classList.remove("show"); };
     renderRow();
@@ -304,21 +249,6 @@
       .cm-c.now { border-color: #50AE3A; background: rgba(80,174,58,.2); }
       .cm-c em { position: absolute; top: 3px; right: 5px; font-style: normal; font-weight: 900; color: #50AE3A; }
       .cm-pawn { position: absolute; height: 46px; width: auto; transform: translate(-50%, -78%); pointer-events: none; z-index: 3; filter: drop-shadow(0 4px 4px rgba(0,0,0,.6)); }
-      #legaBox { max-width: 420px; margin: 0 auto; }
-      .lg-head { display: flex; flex-direction: column; }
-      .lg-head b { font-family: var(--f-display); font-style: italic; font-weight: 900; font-size: 26px; color: #FFFFFF; }
-      .lg-head small { font-size: 11px; color: #989898; }
-      .lg-note { margin: 6px 0 8px; font-size: 11px; color: #989898; line-height: 1.4; }
-      .lg-list { display: flex; flex-direction: column; gap: 4px; }
-      .lg-r { display: grid; grid-template-columns: 26px 1fr auto 52px; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 12px; background: #222222; font-size: 13px; color: #FFFFFF; }
-      .lg-r:nth-child(-n+3) .lg-p { color: #F7D46B; }
-      .lg-r.me { background: rgba(80,174,58,.22); border: 1px solid #50AE3A; font-weight: 800; }
-      .lg-p { font-family: var(--f-display); font-weight: 900; font-size: 16px; text-align: center; }
-      .lg-n em { font-style: normal; font-size: 9px; font-weight: 800; color: #989898; border: 1px solid #555; border-radius: 5px; padding: 0 3px; margin-left: 3px; }
-      .lg-pt { font-family: var(--f-display); font-weight: 800; }
-      .lg-z { font-size: 10.5px; color: #F7D46B; text-align: right; }
-      .lg-prev { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; margin-bottom: 8px; border-radius: 14px; background: rgba(247,212,107,.15); border: 1px solid #F7D46B; color: #FFFFFF; font-size: 13px; }
-      .lg-prev .btn3d { height: 34px; padding: 0 12px; font-size: 16px; }
       #reward .ra img[src*="/city/"] { width: 150px; height: auto; }
     `;
     document.head.appendChild(st);
