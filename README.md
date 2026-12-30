@@ -46,5 +46,7 @@ python bot.py
 - Roulette nascosta dalla lobby: in `index.html` c'è `window.ROULETTE_ON = false`. Rimettendolo a `true` tornano la carta in lobby e le missioni della roulette.
 - `docs/js/extra.js`: calendario di 7 giorni, trofei e record personali, pulsante "Sfida un amico" (tutto salvato nel telefono del giocatore, nessun server).
 - Nome dell'app: PassionFun. Logo in `docs/assets/logo-passionfun.png`, icona in `docs/assets/icon-passionfun-512.png` (anche per la foto del bot).
+- `docs/js/city.js`: Viaggio stile Royal Match (12 città da costruire con le stelle, immagini in `docs/assets/3d/city/`), stelle anche giocando (1 ogni 15 partite, max 8 al giorno), Lega settimanale contro rivali simulati segnati come BOT, Regalo di Ippo ogni 4 ore. Il vecchio disegno del Viaggio in `progress.js` resta come riserva.
+- Immagine di benvenuto del bot: `docs/welcome.jpg` (versione PassionFun).
 
 I parametri principali (premi, prezzi, livelli, probabilità) sono in cima a ogni file. Tutti i giochi restituiscono in media circa il 90% delle monete puntate.
