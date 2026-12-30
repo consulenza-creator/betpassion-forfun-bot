@@ -347,6 +347,7 @@
       <button class="hb" data-s="viaggio"><span class="hi">${MAP_ICON}</span><b>Viaggio</b><small>★ ${S.stars}</small>${mapReady ? `<i class="badge">!</i>` : ""}</button>
       <button class="hb" data-s="armadio"><span class="hi">${WARDROBE_ICON}</span><b>Armadio</b><small>${S.wr.own.length} accessori</small></button>`;
     hub.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { tap(); go(b.dataset.s); });
+    if (window.cityHubBadge) cityHubBadge();
   }
   on("lobby", () => {
     const hero = document.querySelector("#lobby .hero");
@@ -362,7 +363,7 @@
   on("screen", id => {
     if (id === "missioni") renderMissions();
     if (id === "ruota") renderRuota();
-    if (id === "viaggio") renderViaggio();
+    if (id === "viaggio") (window.renderCity || renderViaggio)();
     if (id === "armadio") renderArmadio();
   });
 
